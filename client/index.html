@@ -1,15 +1,246 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fira+Code:wght@300..700&family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@100..900&family=Oxanium:wght@200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Frame Check</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-600 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-slate-900 text-white p-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="text-xl font-bold flex items-center gap-2">
+                <span>🌍</span> Global Frame Check
+            </div>
+            <div class="space-x-6 hidden md:block text-sm font-medium">
+                <a href="#" class="hover:text-blue-400 transition">About</a>
+                <a href="#" class="hover:text-blue-400 transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero / Search Section -->
+    <header class="flex-grow flex flex-col justify-center items-center px-4 py-16 text-center">
+        <h1 class="text-3xl md:text-5xl font-bold text-slate-900 mb-4">Analyze Media Frames Across the Globe</h1>
+        <p class="text-lg text-slate-500 mb-8 max-w-2xl">Compare how news media in Korea, Germany, and the US frame the same issue differently.</p>
+        
+        <div class="w-full max-w-2xl relative">
+            <input type="text" id="searchInput" placeholder="Enter keyword (e.g., AI Regulation, Climate Change)" 
+                class="w-full pl-6 pr-14 py-4 rounded-full shadow-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent text-lg transition-all" />
+            <button id="searchBtn" class="absolute right-3 top-3 bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-full transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Loading Spinner (Hidden by default) -->
+    <div id="loadingSection" class="hidden flex-col items-center justify-center py-12">
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mb-4"></div>
+        <p class="text-slate-600 animate-pulse">Analyzing global media sources...</p>
+    </div>
+
+    <!-- Results Section (Hidden by default) -->
+    <main id="resultsSection" class="hidden container mx-auto px-4 pb-20">
+        <h2 class="text-2xl font-bold text-slate-900 mb-8 border-b pb-4">Analysis Results: <span id="queryTerm" class="text-blue-600"></span></h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Korea Card -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1">
+                <div class="h-2 bg-blue-600"></div> <!-- Distinction Color -->
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-4xl">🇰🇷</span>
+                        <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded font-semibold">South Korea</span>
+                    </div>
+                    <h3 id="kr-headline" class="text-xl font-bold text-slate-900 mb-2 leading-tight"></h3>
+                    <p class="text-sm text-gray-400 mb-4 font-mono">Source: Major Korean Dailies</p>
+                    
+                    <div class="mb-4">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Dominant Frame</p>
+                        <p id="kr-frame" class="text-slate-700 font-medium"></p>
+                    </div>
+
+                    <div class="mb-4 bg-gray-50 p-3 rounded-lg border border-gray-100">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Local Summary</p>
+                        <p id="kr-summary" class="text-sm text-slate-600 leading-relaxed"></p>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-gray-500 mb-1">
+                            <span>Sentiment</span>
+                            <span id="kr-sentiment-label" class="text-emerald-600">Mostly Positive</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div id="kr-sentiment-bar" class="bg-emerald-500 h-2.5 rounded-full" style="width: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Germany Card -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1">
+                <div class="h-2 bg-yellow-500"></div> <!-- Distinction Color -->
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-4xl">🇩🇪</span>
+                        <span class="bg-yellow-50 text-yellow-700 text-xs px-2 py-1 rounded font-semibold">Germany</span>
+                    </div>
+                    <h3 id="de-headline" class="text-xl font-bold text-slate-900 mb-2 leading-tight"></h3>
+                    <p class="text-sm text-gray-400 mb-4 font-mono">Source: German Public Media</p>
+                    
+                    <div class="mb-4">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Dominant Frame</p>
+                        <p id="de-frame" class="text-slate-700 font-medium"></p>
+                    </div>
+
+                    <div class="mb-4 bg-gray-50 p-3 rounded-lg border border-gray-100">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Local Summary</p>
+                        <p id="de-summary" class="text-sm text-slate-600 leading-relaxed"></p>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-gray-500 mb-1">
+                            <span>Sentiment</span>
+                            <span id="de-sentiment-label" class="text-amber-600">Neutral/Cautious</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div id="de-sentiment-bar" class="bg-amber-500 h-2.5 rounded-full" style="width: 60%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- US Card -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1">
+                <div class="h-2 bg-red-600"></div> <!-- Distinction Color -->
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-4xl">🇺🇸</span>
+                        <span class="bg-red-50 text-red-700 text-xs px-2 py-1 rounded font-semibold">United States</span>
+                    </div>
+                    <h3 id="us-headline" class="text-xl font-bold text-slate-900 mb-2 leading-tight"></h3>
+                    <p class="text-sm text-gray-400 mb-4 font-mono">Source: Major US Networks</p>
+                    
+                    <div class="mb-4">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Dominant Frame</p>
+                        <p id="us-frame" class="text-slate-700 font-medium"></p>
+                    </div>
+
+                    <div class="mb-4 bg-gray-50 p-3 rounded-lg border border-gray-100">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Local Summary</p>
+                        <p id="us-summary" class="text-sm text-slate-600 leading-relaxed"></p>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-gray-500 mb-1">
+                            <span>Sentiment</span>
+                            <span id="us-sentiment-label" class="text-rose-600">Mixed/Negative</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div id="us-sentiment-bar" class="bg-rose-500 h-2.5 rounded-full" style="width: 50%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-auto">
+        <div class="container mx-auto px-4 py-6 text-center text-slate-400 text-sm">
+            &copy; 2024 Global Frame Check. Class Project Demo.
+        </div>
+    </footer>
+
+    <script>
+        // Mock Data
+        const MOCK_DATA = {
+            korea: {
+                headline: "AI Competitiveness at Risk... Industry Calls for Deregulation",
+                frame: "Economic Growth & Competitiveness",
+                sentimentValue: 70,
+                sentimentLabel: "Mostly Positive",
+                summary: "한국 언론은 AI 산업 발전을 위해 규제 완화가 시급하다는 점을 강조하고 있습니다."
+            },
+            germany: {
+                headline: "EU AI Act Passed: Citizens' Rights Come First",
+                frame: "Ethics & Data Privacy",
+                sentimentValue: 60,
+                sentimentLabel: "Neutral/Cautious",
+                summary: "독일 언론은 기술 발전보다 시민의 권리 보호와 윤리적 가이드라인을 최우선으로 다룹니다."
+            },
+            us: {
+                headline: "Silicon Valley Warns: Over-regulation Stifles Innovation",
+                frame: "Innovation vs. Regulation Conflict",
+                sentimentValue: 50,
+                sentimentLabel: "Mixed",
+                summary: "미국 언론은 규제가 혁신을 저해할 수 있다는 우려와 빅테크의 입장을 주로 대변합니다."
+            }
+        };
+
+        // DOM Elements
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const loadingSection = document.getElementById('loadingSection');
+        const resultsSection = document.getElementById('resultsSection');
+        const queryTermSpan = document.getElementById('queryTerm');
+
+        function performSearch() {
+            const query = searchInput.value.trim();
+            if (!query) return;
+
+            // 1. Reset UI
+            resultsSection.classList.add('hidden');
+            loadingSection.classList.remove('hidden');
+            loadingSection.classList.add('flex');
+
+            // 2. Simulate Delay
+            setTimeout(() => {
+                // 3. Update Data (Hardcoded for demo as requested)
+                queryTermSpan.textContent = query; // Show whatever user typed
+
+                // Korea
+                document.getElementById('kr-headline').textContent = MOCK_DATA.korea.headline;
+                document.getElementById('kr-frame').textContent = MOCK_DATA.korea.frame;
+                document.getElementById('kr-summary').textContent = MOCK_DATA.korea.summary;
+                document.getElementById('kr-sentiment-label').textContent = MOCK_DATA.korea.sentimentLabel;
+                document.getElementById('kr-sentiment-bar').style.width = MOCK_DATA.korea.sentimentValue + '%';
+
+                // Germany
+                document.getElementById('de-headline').textContent = MOCK_DATA.germany.headline;
+                document.getElementById('de-frame').textContent = MOCK_DATA.germany.frame;
+                document.getElementById('de-summary').textContent = MOCK_DATA.germany.summary;
+                document.getElementById('de-sentiment-label').textContent = MOCK_DATA.germany.sentimentLabel;
+                document.getElementById('de-sentiment-bar').style.width = MOCK_DATA.germany.sentimentValue + '%';
+
+                // US
+                document.getElementById('us-headline').textContent = MOCK_DATA.us.headline;
+                document.getElementById('us-frame').textContent = MOCK_DATA.us.frame;
+                document.getElementById('us-summary').textContent = MOCK_DATA.us.summary;
+                document.getElementById('us-sentiment-label').textContent = MOCK_DATA.us.sentimentLabel;
+                document.getElementById('us-sentiment-bar').style.width = MOCK_DATA.us.sentimentValue + '%';
+
+                // 4. Show Results
+                loadingSection.classList.remove('flex');
+                loadingSection.classList.add('hidden');
+                resultsSection.classList.remove('hidden');
+
+            }, 1500); // 1.5 seconds delay
+        }
+
+        // Event Listeners
+        searchBtn.addEventListener('click', performSearch);
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performSearch();
+        });
+    </script>
+</body>
 </html>
