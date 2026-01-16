@@ -69,16 +69,17 @@
 
         /* Country Toggle Buttons - iPhone Control Center Style */
         .country-btn {
-            width: 2.75rem;
-            height: 2.75rem;
+            width: 3.5rem;
+            height: 3.5rem;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 0.1rem;
+            gap: 0.25rem;
+            padding: 0.5rem;
             background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 0.75rem;
             transition: all 0.3s ease;
             opacity: 0.5;
@@ -152,26 +153,26 @@
             </p>
 
             <!-- 국가 선택 버튼 -->
-            <div class="flex justify-center gap-2 flex-wrap mb-8" id="countrySelector">
+            <div class="flex justify-center gap-2.5 flex-wrap mb-8" id="countrySelector">
                 <button onclick="toggleCountry('kr')" class="country-btn active" data-country="kr" data-testid="button-country-kr">
-                    <span class="text-lg">🇰🇷</span>
-                    <span class="text-[8px] font-medium text-white/70">한국</span>
+                    <span class="text-sm font-bold text-white/90">KR</span>
+                    <span class="text-[9px] text-white/60">한국</span>
                 </button>
                 <button onclick="toggleCountry('de')" class="country-btn active" data-country="de" data-testid="button-country-de">
-                    <span class="text-lg">🇩🇪</span>
-                    <span class="text-[8px] font-medium text-white/70">독일</span>
+                    <span class="text-sm font-bold text-white/90">DE</span>
+                    <span class="text-[9px] text-white/60">독일</span>
                 </button>
                 <button onclick="toggleCountry('us')" class="country-btn active" data-country="us" data-testid="button-country-us">
-                    <span class="text-lg">🇺🇸</span>
-                    <span class="text-[8px] font-medium text-white/70">미국</span>
+                    <span class="text-sm font-bold text-white/90">US</span>
+                    <span class="text-[9px] text-white/60">미국</span>
                 </button>
                 <button onclick="toggleCountry('cn')" class="country-btn" data-country="cn" data-testid="button-country-cn">
-                    <span class="text-lg">🇨🇳</span>
-                    <span class="text-[8px] font-medium text-white/70">중국</span>
+                    <span class="text-sm font-bold text-white/90">CN</span>
+                    <span class="text-[9px] text-white/60">중국</span>
                 </button>
                 <button onclick="toggleCountry('ru')" class="country-btn" data-country="ru" data-testid="button-country-ru">
-                    <span class="text-lg">🇷🇺</span>
-                    <span class="text-[8px] font-medium text-white/70">러시아</span>
+                    <span class="text-sm font-bold text-white/90">RU</span>
+                    <span class="text-[9px] text-white/60">러시아</span>
                 </button>
             </div>
             
