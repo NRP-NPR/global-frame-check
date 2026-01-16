@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global Frame Check - 세상을 읽는 3가지 시선</title>
+    <title>Global Frame Check - 세상을 읽는 글로벌 시선</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.48/build/spline-viewer.js"></script>
@@ -11,15 +11,6 @@
     
     <style>
         body { font-family: 'Inter', sans-serif; }
-        
-        #spline-bg { 
-            position: fixed; 
-            top: 0; 
-            left: 0; 
-            width: 100%; 
-            height: 100%; 
-            z-index: -1; 
-        }
         
         .fade-in { animation: fadeIn 0.8s ease-out forwards; opacity: 0; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
@@ -76,78 +67,32 @@
             50% { opacity: 1; transform: scale(1.2); }
         }
 
-        /* CSS 3D 지구본 */
-        .globe-container {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 600px;
-            height: 600px;
-            z-index: -1;
+        /* Country Toggle Buttons */
+        .country-btn {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            opacity: 0.5;
+            filter: grayscale(80%);
         }
 
-        .globe {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            background: 
-                radial-gradient(circle at 30% 30%, rgba(100, 200, 255, 0.3), transparent 50%),
-                radial-gradient(circle at 70% 60%, rgba(50, 150, 200, 0.2), transparent 40%),
-                linear-gradient(135deg, #1a3a5c 0%, #0d1f33 50%, #051520 100%);
-            box-shadow: 
-                inset -30px -30px 80px rgba(0, 0, 0, 0.8),
-                inset 20px 20px 60px rgba(100, 180, 255, 0.1),
-                0 0 100px rgba(50, 150, 255, 0.3),
-                0 0 200px rgba(50, 100, 200, 0.2);
-            animation: rotateGlobe 30s linear infinite;
-            position: relative;
-            overflow: hidden;
+        .country-btn:hover {
+            opacity: 0.7;
+            filter: grayscale(50%);
         }
 
-        .globe::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
-            background: 
-                radial-gradient(ellipse 80% 40% at 20% 30%, rgba(34, 139, 34, 0.4), transparent),
-                radial-gradient(ellipse 60% 30% at 60% 50%, rgba(34, 139, 34, 0.3), transparent),
-                radial-gradient(ellipse 50% 25% at 75% 70%, rgba(34, 139, 34, 0.35), transparent),
-                radial-gradient(ellipse 40% 20% at 30% 60%, rgba(34, 139, 34, 0.25), transparent);
-            animation: rotateContinents 30s linear infinite;
+        .country-btn.active {
+            opacity: 1;
+            filter: grayscale(0%);
+            background: rgba(255, 255, 255, 0.1);
         }
 
-        .globe::after {
-            content: '';
-            position: absolute;
-            inset: -5px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.15), transparent 60%);
-        }
-
-        .globe-glow {
-            position: absolute;
-            inset: -20px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(100, 180, 255, 0.15) 0%, transparent 70%);
-            animation: pulseGlow 4s ease-in-out infinite;
-        }
-
-        @keyframes rotateGlobe {
-            from { transform: rotateY(0deg); }
-            to { transform: rotateY(360deg); }
-        }
-
-        @keyframes rotateContinents {
-            from { transform: rotateY(0deg); }
-            to { transform: rotateY(360deg); }
-        }
-
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 0.5; transform: scale(1); }
-            50% { opacity: 0.8; transform: scale(1.05); }
-        }
+        .country-btn.active.kr { border-color: #3b82f6; box-shadow: 0 0 20px rgba(59, 130, 246, 0.4); }
+        .country-btn.active.de { border-color: #fbbf24; box-shadow: 0 0 20px rgba(251, 191, 36, 0.4); }
+        .country-btn.active.us { border-color: #ef4444; box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); }
+        .country-btn.active.cn { border-color: #ef4444; box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); }
+        .country-btn.active.ru { border-color: #3b82f6; box-shadow: 0 0 20px rgba(59, 130, 246, 0.4); }
 
     </style>
 </head>
@@ -187,19 +132,43 @@
         <!-- 히어로 섹션 -->
         <section id="heroSection" class="min-h-[calc(100vh-80px)] flex flex-col items-center justify-center px-4 text-center">
             <span class="inline-block py-1.5 px-4 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-sm font-medium mb-6 backdrop-blur-sm">
-                v1.0 Beta
+                v2.0 Beta
             </span>
             
             <h1 class="text-5xl md:text-7xl font-black text-white mb-6 leading-tight">
-                세상을 읽는 <span class="gradient-text">3가지 시선</span>
+                세상을 읽는 <span class="gradient-text">글로벌 시선</span>
             </h1>
             
-            <p class="text-base md:text-lg text-gray-300 mb-4 max-w-2xl leading-relaxed">
-                한국, 독일, 미국 언론의 논조 차이를 한눈에 비교하세요.
+            <p class="text-base md:text-lg text-gray-300 mb-2 max-w-2xl leading-relaxed">
+                5개국 언론의 논조 차이를 한눈에 비교하세요.
             </p>
-            <p class="text-sm md:text-base text-gray-400 mb-10">
+            <p class="text-sm md:text-base text-gray-400 mb-8">
                 거시적 요약부터 개별 기사 분석까지, 3초면 충분합니다.
             </p>
+
+            <!-- 국가 선택 버튼 -->
+            <div class="flex justify-center gap-3 flex-wrap mb-8" id="countrySelector">
+                <button onclick="toggleCountry('kr')" class="country-btn active kr px-4 py-2.5 rounded-xl flex items-center gap-2" data-testid="button-country-kr">
+                    <span class="text-xl">🇰🇷</span>
+                    <span class="font-medium text-sm">한국</span>
+                </button>
+                <button onclick="toggleCountry('de')" class="country-btn active de px-4 py-2.5 rounded-xl flex items-center gap-2" data-testid="button-country-de">
+                    <span class="text-xl">🇩🇪</span>
+                    <span class="font-medium text-sm">독일</span>
+                </button>
+                <button onclick="toggleCountry('us')" class="country-btn active us px-4 py-2.5 rounded-xl flex items-center gap-2" data-testid="button-country-us">
+                    <span class="text-xl">🇺🇸</span>
+                    <span class="font-medium text-sm">미국</span>
+                </button>
+                <button onclick="toggleCountry('cn')" class="country-btn cn px-4 py-2.5 rounded-xl flex items-center gap-2" data-testid="button-country-cn">
+                    <span class="text-xl">🇨🇳</span>
+                    <span class="font-medium text-sm">중국</span>
+                </button>
+                <button onclick="toggleCountry('ru')" class="country-btn ru px-4 py-2.5 rounded-xl flex items-center gap-2" data-testid="button-country-ru">
+                    <span class="text-xl">🇷🇺</span>
+                    <span class="font-medium text-sm">러시아</span>
+                </button>
+            </div>
             
             <!-- 검색창 -->
             <div class="relative w-full max-w-xl mb-6">
@@ -250,7 +219,7 @@
                     새 검색
                 </button>
             </div>
-            <div id="gridContainer" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+            <div id="gridContainer" class="grid gap-6"></div>
         </section>
     </main>
 
@@ -264,6 +233,24 @@
         const gridContainer = document.getElementById('gridContainer');
         const queryDisplay = document.getElementById('queryDisplay');
 
+        // Selected countries state
+        let selectedCountries = ['kr', 'de', 'us'];
+
+        window.toggleCountry = function(countryCode) {
+            const btn = document.querySelector(`.country-btn.${countryCode}`);
+            const index = selectedCountries.indexOf(countryCode);
+            
+            if (index > -1) {
+                if (selectedCountries.length > 1) {
+                    selectedCountries.splice(index, 1);
+                    btn.classList.remove('active');
+                }
+            } else {
+                selectedCountries.push(countryCode);
+                btn.classList.add('active');
+            }
+        }
+
         window.fillSearch = function(text) {
             searchInput.value = text;
             handleSearch();
@@ -272,27 +259,33 @@
         const topicDatabase = {
             'ai': {
                 title: 'AI 규제',
-                data: [
-                    { country: "대한민국", flag: "🇰🇷", overview: { title: "산업 발전 위기론", summary: "규제 완화가 시급하다는 산업계의 목소리가 지배적임.", color: "text-green-400", sentiment: 80, label: "규제 완화" }, articles: [{ media: "조선일보", title: "\"규제가 발목 잡는다\"", stance: "반대", stanceBg: "bg-orange-500/20 text-orange-200" }, { media: "한겨레", title: "\"딥페이크 처벌 강화\"", stance: "찬성", stanceBg: "bg-green-500/20 text-green-200" }] },
-                    { country: "독일", flag: "🇩🇪", overview: { title: "시민 권리 우선", summary: "EU 법안 준수와 시민 데이터 보호를 최우선으로 함.", color: "text-yellow-400", sentiment: 40, label: "규제 강화" }, articles: [{ media: "FAZ", title: "\"위험한 줄타기\"", stance: "신중", stanceBg: "bg-gray-500/20 text-gray-200" }, { media: "Spiegel", title: "\"감시 사회 경고\"", stance: "찬성", stanceBg: "bg-green-500/20 text-green-200" }] },
-                    { country: "미국", flag: "🇺🇸", overview: { title: "혁신 vs 규제", summary: "빅테크의 자율 규제 선호와 정부의 반독점 규제 충돌.", color: "text-purple-400", sentiment: 60, label: "갈등 심화" }, articles: [{ media: "WSJ", title: "\"혁신의 무덤\"", stance: "반대", stanceBg: "bg-orange-500/20 text-orange-200" }, { media: "NYT", title: "\"알고리즘 편향\"", stance: "찬성", stanceBg: "bg-green-500/20 text-green-200" }] }
-                ]
+                data: {
+                    kr: { country: "대한민국", flag: "🇰🇷", overview: { title: "산업 발전 위기론", summary: "규제 완화가 시급하다는 산업계의 목소리가 지배적임.", color: "text-green-400", sentiment: 80, label: "규제 완화" }, articles: [{ media: "조선일보", title: "\"규제가 발목 잡는다\"", stance: "반대", stanceBg: "bg-orange-500/20 text-orange-200" }, { media: "한겨레", title: "\"딥페이크 처벌 강화\"", stance: "찬성", stanceBg: "bg-green-500/20 text-green-200" }] },
+                    de: { country: "독일", flag: "🇩🇪", overview: { title: "시민 권리 우선", summary: "EU 법안 준수와 시민 데이터 보호를 최우선으로 함.", color: "text-yellow-400", sentiment: 40, label: "규제 강화" }, articles: [{ media: "FAZ", title: "\"위험한 줄타기\"", stance: "신중", stanceBg: "bg-gray-500/20 text-gray-200" }, { media: "Spiegel", title: "\"감시 사회 경고\"", stance: "찬성", stanceBg: "bg-green-500/20 text-green-200" }] },
+                    us: { country: "미국", flag: "🇺🇸", overview: { title: "혁신 vs 규제", summary: "빅테크의 자율 규제 선호와 정부의 반독점 규제 충돌.", color: "text-purple-400", sentiment: 60, label: "갈등 심화" }, articles: [{ media: "WSJ", title: "\"혁신의 무덤\"", stance: "반대", stanceBg: "bg-orange-500/20 text-orange-200" }, { media: "NYT", title: "\"알고리즘 편향\"", stance: "찬성", stanceBg: "bg-green-500/20 text-green-200" }] },
+                    cn: { country: "중국", flag: "🇨🇳", overview: { title: "국가 주도 통제", summary: "AI 발전을 국가 전략으로 추진하며 강력한 통제 체제 유지.", color: "text-red-400", sentiment: 90, label: "국가 통제" }, articles: [{ media: "인민일보", title: "\"AI 굴기, 국가 전략\"", stance: "공식입장", stanceBg: "bg-red-500/20 text-red-200" }, { media: "신화통신", title: "\"규제로 건전한 발전\"", stance: "규제찬성", stanceBg: "bg-green-500/20 text-green-200" }] },
+                    ru: { country: "러시아", flag: "🇷🇺", overview: { title: "기술 주권 확보", summary: "서방 의존 탈피, 자체 AI 생태계 구축에 집중.", color: "text-blue-400", sentiment: 70, label: "기술 독립" }, articles: [{ media: "RT", title: "\"서방 AI 패권에 맞서야\"", stance: "반서방", stanceBg: "bg-orange-500/20 text-orange-200" }, { media: "TASS", title: "\"국산 AI 개발 가속\"", stance: "자국개발", stanceBg: "bg-blue-500/20 text-blue-200" }] }
+                }
             },
             'birth': {
                 title: '저출산',
-                data: [
-                    { country: "대한민국", flag: "🇰🇷", overview: { title: "국가 소멸 공포", summary: "현금성 지원 한계, 구조 개혁 요구 빗발침.", color: "text-red-400", sentiment: 95, label: "심각한 위기" }, articles: [{ media: "매경", title: "\"기업이 나서야\"", stance: "촉구", stanceBg: "bg-orange-500/20 text-orange-200" }, { media: "경향", title: "\"노동 시간 단축\"", stance: "구조개혁", stanceBg: "bg-green-500/20 text-green-200" }] },
-                    { country: "독일", flag: "🇩🇪", overview: { title: "이민자 수용", summary: "부족한 노동력을 이민자로 대체하려는 움직임.", color: "text-blue-400", sentiment: 60, label: "대안 모색" }, articles: [{ media: "Die Welt", title: "\"이민자만이 살길\"", stance: "찬성", stanceBg: "bg-green-500/20 text-green-200" }, { media: "SZ", title: "\"통합 정책 실패 우려\"", stance: "우려", stanceBg: "bg-yellow-500/20 text-yellow-200" }] },
-                    { country: "미국", flag: "🇺🇸", overview: { title: "비용 문제", summary: "높은 육아/의료 비용이 출산율 저하의 주원인.", color: "text-orange-400", sentiment: 70, label: "비용 부담" }, articles: [{ media: "Fox", title: "\"가족 가치 붕괴\"", stance: "보수", stanceBg: "bg-red-500/20 text-red-200" }, { media: "WaPo", title: "\"보육비 지원 절실\"", stance: "진보", stanceBg: "bg-blue-500/20 text-blue-200" }] }
-                ]
+                data: {
+                    kr: { country: "대한민국", flag: "🇰🇷", overview: { title: "국가 소멸 공포", summary: "현금성 지원 한계, 구조 개혁 요구 빗발침.", color: "text-red-400", sentiment: 95, label: "심각한 위기" }, articles: [{ media: "매경", title: "\"기업이 나서야\"", stance: "촉구", stanceBg: "bg-orange-500/20 text-orange-200" }, { media: "경향", title: "\"노동 시간 단축\"", stance: "구조개혁", stanceBg: "bg-green-500/20 text-green-200" }] },
+                    de: { country: "독일", flag: "🇩🇪", overview: { title: "이민자 수용", summary: "부족한 노동력을 이민자로 대체하려는 움직임.", color: "text-blue-400", sentiment: 60, label: "대안 모색" }, articles: [{ media: "Die Welt", title: "\"이민자만이 살길\"", stance: "찬성", stanceBg: "bg-green-500/20 text-green-200" }, { media: "SZ", title: "\"통합 정책 실패 우려\"", stance: "우려", stanceBg: "bg-yellow-500/20 text-yellow-200" }] },
+                    us: { country: "미국", flag: "🇺🇸", overview: { title: "비용 문제", summary: "높은 육아/의료 비용이 출산율 저하의 주원인.", color: "text-orange-400", sentiment: 70, label: "비용 부담" }, articles: [{ media: "Fox", title: "\"가족 가치 붕괴\"", stance: "보수", stanceBg: "bg-red-500/20 text-red-200" }, { media: "WaPo", title: "\"보육비 지원 절실\"", stance: "진보", stanceBg: "bg-blue-500/20 text-blue-200" }] },
+                    cn: { country: "중국", flag: "🇨🇳", overview: { title: "삼자녀 정책의 역설", summary: "한 자녀에서 세 자녀로 급선회, 하지만 효과 미미.", color: "text-yellow-400", sentiment: 55, label: "정책 전환" }, articles: [{ media: "CCTV", title: "\"출산 장려 정책 강화\"", stance: "출산장려", stanceBg: "bg-green-500/20 text-green-200" }, { media: "환구시보", title: "\"양육비 지원 확대\"", stance: "비용지원", stanceBg: "bg-blue-500/20 text-blue-200" }] },
+                    ru: { country: "러시아", flag: "🇷🇺", overview: { title: "전통 가치 회귀", summary: "가족 중심 전통 가치 강조하며 출산율 제고 시도.", color: "text-purple-400", sentiment: 65, label: "전통 강조" }, articles: [{ media: "Izvestia", title: "\"가족이 국가의 기반\"", stance: "지지", stanceBg: "bg-green-500/20 text-green-200" }, { media: "Moscow Times", title: "\"인구 감소 우려\"", stance: "우려", stanceBg: "bg-yellow-500/20 text-yellow-200" }] }
+                }
             },
             'climate': {
                 title: '기후 변화',
-                data: [
-                    { country: "대한민국", flag: "🇰🇷", overview: { title: "산업 보호 vs 책임", summary: "수출 기업 타격 우려와 기후 악당 오명 탈피 사이에서 갈등.", color: "text-orange-400", sentiment: 50, label: "신중론" }, articles: [{ media: "한경", title: "\"탄소세, 수출 기업에 타격\"", stance: "속도조절", stanceBg: "bg-orange-500/20 text-orange-200" }, { media: "오마이", title: "\"RE100 시급\"", stance: "행동촉구", stanceBg: "bg-green-500/20 text-green-200" }] },
-                    { country: "독일", flag: "🇩🇪", overview: { title: "법적 의무", summary: "기후 보호법 강화와 시민 생활비 부담 사이의 긴장.", color: "text-green-400", sentiment: 75, label: "적극 대응" }, articles: [{ media: "ZDF", title: "\"더 강력한 감축 목표\"", stance: "법적의무", stanceBg: "bg-green-500/20 text-green-200" }, { media: "Bild", title: "\"난방비 폭탄\"", stance: "생활비", stanceBg: "bg-orange-500/20 text-orange-200" }] },
-                    { country: "미국", flag: "🇺🇸", overview: { title: "일자리 vs 생존", summary: "화석연료 산업 보호와 기후 위기 대응 사이의 극명한 대립.", color: "text-red-400", sentiment: 45, label: "극단적 양극화" }, articles: [{ media: "Fox", title: "\"기후 정책이 일자리 위협\"", stance: "반대", stanceBg: "bg-red-500/20 text-red-200" }, { media: "CNN", title: "\"생존의 문제\"", stance: "찬성", stanceBg: "bg-green-500/20 text-green-200" }] }
-                ]
+                data: {
+                    kr: { country: "대한민국", flag: "🇰🇷", overview: { title: "산업 보호 vs 책임", summary: "수출 기업 타격 우려와 기후 악당 오명 탈피 사이에서 갈등.", color: "text-orange-400", sentiment: 50, label: "신중론" }, articles: [{ media: "한경", title: "\"탄소세, 수출 기업에 타격\"", stance: "속도조절", stanceBg: "bg-orange-500/20 text-orange-200" }, { media: "오마이", title: "\"RE100 시급\"", stance: "행동촉구", stanceBg: "bg-green-500/20 text-green-200" }] },
+                    de: { country: "독일", flag: "🇩🇪", overview: { title: "법적 의무", summary: "기후 보호법 강화와 시민 생활비 부담 사이의 긴장.", color: "text-green-400", sentiment: 75, label: "적극 대응" }, articles: [{ media: "ZDF", title: "\"더 강력한 감축 목표\"", stance: "법적의무", stanceBg: "bg-green-500/20 text-green-200" }, { media: "Bild", title: "\"난방비 폭탄\"", stance: "생활비", stanceBg: "bg-orange-500/20 text-orange-200" }] },
+                    us: { country: "미국", flag: "🇺🇸", overview: { title: "일자리 vs 생존", summary: "화석연료 산업 보호와 기후 위기 대응 사이의 극명한 대립.", color: "text-red-400", sentiment: 45, label: "극단적 양극화" }, articles: [{ media: "Fox", title: "\"기후 정책이 일자리 위협\"", stance: "반대", stanceBg: "bg-red-500/20 text-red-200" }, { media: "CNN", title: "\"생존의 문제\"", stance: "찬성", stanceBg: "bg-green-500/20 text-green-200" }] },
+                    cn: { country: "중국", flag: "🇨🇳", overview: { title: "에너지 안보 우선", summary: "탄소 중립 선언과 석탄 의존 사이의 이중 전략.", color: "text-yellow-400", sentiment: 50, label: "이중 전략" }, articles: [{ media: "인민일보", title: "\"녹색 발전 가속화\"", stance: "녹색발전", stanceBg: "bg-green-500/20 text-green-200" }, { media: "환구시보", title: "\"서방의 기후 압박 부당\"", stance: "반서방", stanceBg: "bg-orange-500/20 text-orange-200" }] },
+                    ru: { country: "러시아", flag: "🇷🇺", overview: { title: "자원 무기화", summary: "기후 변화를 기회로 삼아 북극 개발 추진.", color: "text-blue-400", sentiment: 35, label: "회의론" }, articles: [{ media: "RT", title: "\"기후 히스테리 경계\"", stance: "회의론", stanceBg: "bg-gray-500/20 text-gray-200" }, { media: "TASS", title: "\"북극 항로 개척 기회\"", stance: "북극개발", stanceBg: "bg-blue-500/20 text-blue-200" }] }
+                }
             }
         };
 
@@ -304,11 +297,23 @@
             return null;
         }
 
+        function getGridCols(count) {
+            if (count === 1) return 'grid-cols-1 max-w-md mx-auto';
+            if (count === 2) return 'grid-cols-1 md:grid-cols-2 max-w-3xl mx-auto';
+            if (count === 3) return 'grid-cols-1 md:grid-cols-3';
+            if (count === 4) return 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4';
+            return 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5';
+        }
+
         function renderResults(topicKey) {
             const topic = topicDatabase[topicKey];
             gridContainer.innerHTML = '';
+            gridContainer.className = `grid gap-6 ${getGridCols(selectedCountries.length)}`;
 
-            topic.data.forEach(countryData => {
+            selectedCountries.forEach(countryCode => {
+                const countryData = topic.data[countryCode];
+                if (!countryData) return;
+
                 const sentimentBarColor = countryData.overview.sentiment >= 60 ? 'bg-green-500' : 
                                           countryData.overview.sentiment >= 40 ? 'bg-yellow-500' : 'bg-red-500';
 
@@ -316,9 +321,9 @@
                 countryData.articles.forEach(article => {
                     articlesHTML += `
                         <div class="bg-black/30 rounded-xl p-4 border border-white/5">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="font-bold text-white text-sm">${article.media}</span>
-                                <span class="px-2 py-0.5 rounded-full text-xs ${article.stanceBg}">${article.stance}</span>
+                            <div class="flex items-center justify-between mb-2 gap-2">
+                                <span class="font-bold text-white text-sm truncate">${article.media}</span>
+                                <span class="px-2 py-0.5 rounded-full text-xs whitespace-nowrap ${article.stanceBg}">${article.stance}</span>
                             </div>
                             <p class="text-sm text-gray-300">${article.title}</p>
                         </div>
@@ -336,7 +341,7 @@
                     <div class="bg-gradient-to-br from-white/10 to-white/5 rounded-xl p-4 border border-white/10">
                         <h4 class="font-bold ${countryData.overview.color} mb-1">${countryData.overview.title}</h4>
                         <p class="text-sm text-gray-300 mb-3 leading-relaxed">${countryData.overview.summary}</p>
-                        <div class="flex items-center justify-between text-xs mb-1">
+                        <div class="flex items-center justify-between text-xs mb-1 gap-2">
                             <span class="text-gray-400">논조</span>
                             <span class="${countryData.overview.color} font-medium">${countryData.overview.label}</span>
                         </div>
@@ -355,6 +360,11 @@
         function handleSearch() {
             const query = searchInput.value.trim();
             if (!query) return;
+
+            if (selectedCountries.length === 0) {
+                alert('최소 1개 이상의 국가를 선택해주세요.');
+                return;
+            }
 
             const topicKey = detectTopic(query);
             

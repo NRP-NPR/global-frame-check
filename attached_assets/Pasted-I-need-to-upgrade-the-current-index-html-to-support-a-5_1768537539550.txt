@@ -1,0 +1,37 @@
+I need to upgrade the current `index.html` to support a **5-Country Multi-Select System**.
+Please update the code based on the following requirements.
+
+**1. Title Update (Rebranding):**
+   - Change the main H1 title from "세상을 읽는 3가지 시선" to **"세상을 읽는 글로벌 시선"**.
+   - Keep the subtitle and the 3D Spline background exactly as they are.
+
+**2. UI Update: Country Selection Buttons:**
+   - Below the description text, add a row of **5 Toggle Buttons** for country selection.
+   - Countries: **South Korea (KR), Germany (DE), USA (US), China (CN), Russia (RU)**.
+   - **Design:** Use a "Glassmorphism" style (semi-transparent white/black) for the buttons.
+   - **State:**
+     - **Active (Selected):** Full opacity, colored border, glowing effect.
+     - **Inactive:** Lower opacity, grayscale.
+   - **Default:** KR, DE, US should be active by default. CN and RU are inactive by default.
+
+**3. Logic Update:**
+   - Allow users to toggle multiple countries on/off.
+   - When the "Analyze" (분석) button is clicked, filter the search results to show ONLY the selected countries.
+   - Update the grid layout dynamically (e.g., if 5 countries are selected, show 5 columns; if 1, show 1 centered column).
+
+**4. Mock Data Expansion (Crucial):**
+   - Update the `topicDatabase` to include data for **China (CN)** and **Russia (RU)** for all 3 topics (ai, birth, climate).
+   - Use the specific data below for the new countries:
+
+   **[China & Russia Data to Add]**
+   * **AI Topic:**
+       * **CN:** Overview "State-Led Control" / Media: People's Daily (Official Stance), Xinhua (Pro-Regulation).
+       * **RU:** Overview "Tech Sovereignty" / Media: RT (Anti-Western), TASS (Pro-Domestic Dev).
+   * **Birth Rate Topic:**
+       * **CN:** Overview "Paradox of Three-Child Policy" / Media: CCTV (Promote Birth), Global Times (Cost Support).
+       * **RU:** Overview "Return to Traditional Values" / Media: Izvestia (Support), Moscow Times (Concern).
+   * **Climate Topic:**
+       * **CN:** Overview "Energy Security First" / Media: People's Daily (Green Dev), Global Times (Anti-Western Pressure).
+       * **RU:** Overview "Resource Weaponization" / Media: RT (Skepticism), TASS (Arctic Opportunity).
+
+**Keep the rest of the existing code (Spline 3D background, Tailwind config, Loader animation) intact.**
