@@ -6,6 +6,7 @@
     <title>Global Frame Check - 세상을 읽는 3가지 시선</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.48/build/spline-viewer.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     
     <style>
@@ -152,10 +153,9 @@
 </head>
 <body class="text-white min-h-screen relative overflow-x-hidden bg-black">
 
-    <!-- CSS 3D 지구본 배경 -->
-    <div class="globe-container">
-        <div class="globe-glow"></div>
-        <div class="globe"></div>
+    <!-- 3D 지구본 배경 (Spline) -->
+    <div id="spline-bg" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;">
+        <spline-viewer url="https://my.spline.design/earthdayandnight-nN7ml0vMWAxmJFfAOKxvPxzh/"></spline-viewer>
     </div>
 
     <!-- 어두운 오버레이 -->
