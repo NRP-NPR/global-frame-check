@@ -1,0 +1,81 @@
+// 🌟 확장된 5개국 상세 데이터 (성향, 논조, 태그 포함)
+        const topicDatabase = {
+            'ai': {
+                'KR': { 
+                    country: "대한민국", flag: "🇰🇷", 
+                    overview: { 
+                        title: "산업 성장 vs 윤리 규제", 
+                        summary: "보수 언론은 '골든타임'을 놓칠까 우려하며 규제 완화를, 진보 언론은 '딥페이크' 등 부작용을 우려하며 규제 신설을 주장함.", 
+                        sentiment: 75, sentimentLabel: "규제 완화 우세", color: "text-green-400", barColor: "bg-green-500" 
+                    }, 
+                    articles: [
+                        { media: "조선일보", politics: "보수", stance: "반대", title: "규제가 스타트업 발목... 골든타임 놓칠 위기", tags: ["#국가경쟁력", "#산업성장"] },
+                        { media: "한겨레", politics: "진보", stance: "찬성", title: "AI 딥페이크 공포, 강력한 윤리 가이드라인 시급", tags: ["#인권보호", "#사회안전"] }
+                    ] 
+                },
+                'DE': { 
+                    country: "독일", flag: "🇩🇪", 
+                    overview: { 
+                        title: "법적 규제와 시민 권리", 
+                        summary: "나치 시대의 경험으로 인해 프라이버시와 인권 침해에 매우 민감하며, 강력한 법적 통제(EU AI Act)를 지지함.", 
+                        sentiment: 30, sentimentLabel: "강력 규제 지지", color: "text-yellow-400", barColor: "bg-yellow-500" 
+                    }, 
+                    articles: [
+                        { media: "FAZ", politics: "보수", stance: "신중", title: "EU AI 법안, 혁신과 규제 사이의 위험한 줄타기", tags: ["#기술주권", "#유럽표준"] },
+                        { media: "Der Spiegel", politics: "진보", stance: "찬성", title: "개인정보는 타협 불가: 빅테크 감시 강화해야", tags: ["#데이터보호", "#기본권"] }
+                    ] 
+                },
+                'US': { 
+                    country: "미국", flag: "🇺🇸", 
+                    overview: { 
+                        title: "혁신 우선 vs 독점 우려", 
+                        summary: "실리콘밸리의 혁신을 저해해선 안 된다는 여론과 빅테크의 독점을 막아야 한다는 여론이 팽팽하게 맞섬.", 
+                        sentiment: 50, sentimentLabel: "의견 양극화", color: "text-purple-400", barColor: "bg-purple-500" 
+                    }, 
+                    articles: [
+                        { media: "WSJ", politics: "보수", stance: "반대", title: "유럽의 규제는 혁신의 무덤... 미국은 달라야", tags: ["#시장자유", "#빅테크옹호"] },
+                        { media: "NYT", politics: "진보", stance: "찬성", title: "안전 없는 혁신은 재앙... 알고리즘 감사 필요", tags: ["#편향성제거", "#공공이익"] }
+                    ] 
+                },
+                'CN': { 
+                    country: "중국", flag: "🇨🇳", 
+                    overview: { 
+                        title: "국가 안보와 통제", 
+                        summary: "AI 기술이 사회주의 핵심 가치관을 따라야 하며, 국가 안보와 체제 안정을 위해 강력히 통제되어야 함.", 
+                        sentiment: 10, sentimentLabel: "국가 통제", color: "text-red-500", barColor: "bg-red-600" 
+                    }, 
+                    articles: [
+                        { media: "인민일보", politics: "관영", stance: "찬성", title: "AI 알고리즘, 사회주의 가치관 반영해야", tags: ["#체제안정", "#검열강화"] },
+                        { media: "신화통신", politics: "관영", stance: "지지", title: "데이터 보안법 강화, 국가 안보가 최우선", tags: ["#데이터주권", "#안보"] }
+                    ] 
+                },
+                'RU': { 
+                    country: "러시아", flag: "🇷🇺", 
+                    overview: { 
+                        title: "기술 자주권 확보", 
+                        summary: "서방의 기술 제재에 맞서 독자적인 AI 생태계를 구축하고 기술 주권을 확보하는 데 초점을 맞춤.", 
+                        sentiment: 60, sentimentLabel: "자주 노선", color: "text-blue-400", barColor: "bg-blue-500" 
+                    }, 
+                    articles: [
+                        { media: "RT", politics: "국영", stance: "비판", title: "서방 AI의 편향성... 러시아적 가치 담아야", tags: ["#반서방", "#기술주권"] },
+                        { media: "TASS", politics: "국영", stance: "지지", title: "푸틴, AI 개발 국가 전략 승인... 투자 확대", tags: ["#국가전략", "#투자유치"] }
+                    ] 
+                }
+            },
+            // (저출산, 기후 변화 데이터도 위와 같은 구조 'politics', 'overview details' 추가 필요. 일단 AI만 바꿔도 데모는 충분함)
+            'birth': {
+                 'KR': { country: "대한민국", flag: "🇰🇷", overview: { title: "국가 소멸 공포", summary: "단순 보조금을 넘어선 노동 개혁과 이민 정책 등 구조적 변화 요구가 빗발침.", sentiment: 95, sentimentLabel: "위기감 최고조", color: "text-red-400", barColor: "bg-red-500" }, articles: [{ media: "매경", politics: "경제", stance: "우려", title: "현금 살포로는 한계... 기업 부담만 가중", tags: ["#기업부담", "#효율성"] }, { media: "경향", politics: "진보", stance: "촉구", title: "노동 시간 단축 없이는 백약이 무효", tags: ["#워라밸", "#성평등"] }] },
+                 // ... 나머지 국가들은 기존 데이터 구조 유지하되 politics 필드만 없어도 에러 안 나게 처리함
+                 'DE': { country: "독일", flag: "🇩🇪", overview: { title: "이민자 수용 논쟁", summary: "부족한 노동력을 이민자로 채우는 것에 대한 찬반 논란.", sentiment: 60, sentimentLabel: "대안 모색", color: "text-blue-400", barColor: "bg-blue-500" }, articles: [{ media: "Die Welt", politics: "보수", stance: "찬성", title: "이민자 유치만이 살길", tags: ["#노동력", "#이민"] }, { media: "SZ", politics: "진보", stance: "우려", title: "통합 정책 실패... 사회 갈등 우려", tags: ["#사회통합", "#갈등"] }] },
+                 'US': { country: "미국", flag: "🇺🇸", overview: { title: "경제적 비용 부담", summary: "높은 양육비와 의료비가 중산층의 출산을 가로막는 주원인으로 지적됨.", sentiment: 70, sentimentLabel: "비용 부담", color: "text-orange-400", barColor: "bg-orange-500" }, articles: [{ media: "Fox", politics: "보수", stance: "비판", title: "전통적 가족 가치 붕괴가 원인", tags: ["#가족가치", "#문화"] }, { media: "WaPo", politics: "진보", stance: "촉구", title: "보육비 지원 확대 절실", tags: ["#복지", "#양육비"] }] },
+                 'CN': { country: "중국", flag: "🇨🇳", overview: { title: "산아 제한의 역설", summary: "오랜 산아 제한 정책의 여파와 높은 양육비로 출산 기피 심화.", sentiment: 85, sentimentLabel: "정책 실패", color: "text-red-400", barColor: "bg-red-500" }, articles: [{ media: "CCTV", politics: "관영", stance: "선전", title: "출산은 애국... 국가가 함께 키운다", tags: ["#애국심", "#지원"] }, { media: "Global Times", politics: "관영", stance: "지지", title: "사교육비 경감 정책 효과 기대", tags: ["#사교육", "#부담완화"] }] },
+                 'RU': { country: "러시아", flag: "🇷🇺", overview: { title: "애국주의와 출산", summary: "인구 감소를 국가 안보 위협으로 간주하고 다자녀 가정에 훈장 수여.", sentiment: 60, sentimentLabel: "국가 장려", color: "text-blue-500", barColor: "bg-blue-600" }, articles: [{ media: "Izvestia", politics: "친정부", stance: "지지", title: "어머니 영웅 훈장 부활... 혜택 확대", tags: ["#애국", "#지원금"] }, { media: "Moscow Times", politics: "독립", stance: "우려", title: "경제 제재로 미래 불투명... 출산 주저", tags: ["#경제위기", "#미래"] }] }
+            },
+            'climate': {
+                 'KR': { country: "대한민국", flag: "🇰🇷", overview: { title: "산업 보호 딜레마", summary: "탄소 중립 필요성엔 공감하나 수출 제조 기업의 타격을 우려하는 목소리.", sentiment: 50, sentimentLabel: "신중론", color: "text-orange-400", barColor: "bg-orange-500" }, articles: [{ media: "한경", politics: "경제", stance: "우려", title: "탄소세 도입, 수출 기업에 치명타", tags: ["#수출", "#기업보호"] }, { media: "오마이뉴스", politics: "진보", stance: "촉구", title: "기후 악당 오명 벗어야... RE100 시급", tags: ["#RE100", "#책임"] }] },
+                 'DE': { country: "독일", flag: "🇩🇪", overview: { title: "강력한 법적 의무", summary: "미래 세대의 자유를 위해 지금 당장 강력하게 감축해야 한다는 헌재 판결 지지.", sentiment: 90, sentimentLabel: "강력 추진", color: "text-green-400", barColor: "bg-green-500" }, articles: [{ media: "ZDF", politics: "중도", stance: "지지", title: "미래 세대를 위한 불가피한 선택", tags: ["#미래세대", "#헌법"] }, { media: "Bild", politics: "보수", stance: "반대", title: "난방비 폭탄... 서민만 죽어난다", tags: ["#물가", "#서민경제"] }] },
+                 'US': { country: "미국", flag: "🇺🇸", overview: { title: "정치적 양극화", summary: "민주당의 친환경 정책과 공화당의 화석연료 보호 입장이 극명하게 대립.", sentiment: 55, sentimentLabel: "정치 쟁점", color: "text-purple-400", barColor: "bg-purple-500" }, articles: [{ media: "Fox", politics: "보수", stance: "반대", title: "급진적 기후 정책이 일자리 위협", tags: ["#일자리", "#에너지"] }, { media: "CNN", politics: "진보", stance: "찬성", title: "이상 기후의 습격... 생존의 문제", tags: ["#재난", "#생존"] }] },
+                 'CN': { country: "중국", flag: "🇨🇳", overview: { title: "에너지 안보 우선", summary: "재생에너지 투자를 늘리지만, 당장의 전력난 해소를 위해 석탄 발전도 유지.", sentiment: 60, sentimentLabel: "실용주의", color: "text-yellow-400", barColor: "bg-yellow-500" }, articles: [{ media: "인민일보", politics: "관영", stance: "선전", title: "녹색 발전과 에너지 안보의 조화", tags: ["#균형", "#발전"] }, { media: "환구시보", politics: "관영", stance: "비판", title: "서방의 탄소 압박은 발전 사다리 걷어차기", tags: ["#내정간섭", "#발전권"] }] },
+                 'RU': { country: "러시아", flag: "🇷🇺", overview: { title: "자원의 무기화", summary: "기후 변화 위기보다는 북극 항로 개척 등 경제적 기회와 자원 영향력에 주목.", sentiment: 30, sentimentLabel: "소극적", color: "text-red-400", barColor: "bg-red-500" }, articles: [{ media: "RT", politics: "국영", stance: "비판", title: "서방의 녹색 어젠다는 위선", tags: ["#음모론", "#자원"] }, { media: "TASS", politics: "국영", stance: "기대", title: "북극해 해빙... 물류 혁명의 기회", tags: ["#북극항로", "#경제"] }] }
+            }
+        };
