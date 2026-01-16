@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Frame Check - 5개국 시선 비교</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module" src="https://unpkg.com/@spline-tool/viewer@1.9.59/build/spline-viewer.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        #spline-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; opacity: 0; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* 국기 선택 버튼 스타일 */
+        .flag-btn.active { border-color: #60a5fa; background-color: rgba(255,255,255,0.2); transform: scale(1.1); }
+        .flag-btn { transition: all 0.2s; opacity: 0.5; filter: grayscale(100%); }
+        .flag-btn.active { opacity: 1; filter: grayscale(0%); }
+
+        .loader {
+            border: 4px solid rgba(255,255,255,0.1); border-top: 4px solid #60a5fa;
+            border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="text-white min-h-screen relative overflow-x-hidden">
+
+    <div id="spline-bg"><spline-viewer url="https://prod.spline.design/6Wq1Q7YGyM-iab9i/scene.splinecode"></spline-viewer></div>
+    <div class="absolute inset-0 bg-black/60 pointer-events-none z-0"></div>
+
+    <nav class="relative z-10 border-b border-white/10 bg-black/20 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl">🌍</span>
+                    <span class="font-bold text-xl tracking-tight text-white">Global Frame Check</span>
+                </div>
+                <div class="text-xs font-medium text-gray-300 bg-white/10 px-3 py-1 rounded-full border border-white/10">
+                    Pro Version
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="relative z-10 flex-grow pt-10 pb-20 px-4">
+        
+        <section class="max-w-4xl mx-auto text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-black text-white mb-4 drop-shadow-2xl">
+                국가별 뉴스 프레이밍 비교
+            </h1>
+            <p class="text-sm text-gray-300 mb-8">
+                비교하고 싶은 국가를 선택하세요. (다중 선택 가능)
+            </p>
+            
+            <div class="flex justify-center gap-4 mb-8 flex-wrap">
+                <button class="flag-btn active flex flex-col items-center gap-1 p-3 rounded-xl border border-white/10 bg-white/5" onclick="toggleCountry('KR', this)">
+                    <span class="text-3xl">🇰🇷</span><span class="text-xs font-bold">한국</span>
+                </button>
+                <button class="flag-btn active flex flex-col items-center gap-1 p-3 rounded-xl border border-white/10 bg-white/5" onclick="toggleCountry('DE', this)">
+                    <span class="text-3xl">🇩🇪</span><span class="text-xs font-bold">독일</span>
+                </button>
+                <button class="flag-btn active flex flex-col items-center gap-1 p-3 rounded-xl border border-white/10 bg-white/5" onclick="toggleCountry('US', this)">
+                    <span class="text-3xl">🇺🇸</span><span class="text-xs font-bold">미국</span>
+                </button>
+                <button class="flag-btn flex flex-col items-center gap-1 p-3 rounded-xl border border-white/10 bg-white/5" onclick="toggleCountry('CN', this)">
+                    <span class="text-3xl">🇨🇳</span><span class="text-xs font-bold">중국</span>
+                </button>
+                <button class="flag-btn flex flex-col items-center gap-1 p-3 rounded-xl border border-white/10 bg-white/5" onclick="toggleCountry('RU', this)">
+                    <span class="text-3xl">🇷🇺</span><span class="text-xs font-bold">러시아</span>
+                </button>
+            </div>
+
+            <div class="relative max-w-lg mx-auto group mb-4">
+                <input type="text" id="searchInput" 
+                    class="block w-full pl-6 pr-20 py-4 bg-white/10 border border-white/20 rounded-2xl text-lg text-white placeholder-gray-400 shadow-2xl backdrop-blur-xl focus:outline-none focus:border-blue-400 transition-all" 
+                    placeholder="키워드 입력 (예: AI, 저출산)">
+                <button id="searchBtn" class="absolute right-2 top-2 bottom-2 bg-blue-600 hover:bg-blue-500 text-white px-5 rounded-xl font-bold transition">분석</button>
+            </div>
+            
+             <div class="flex justify-center gap-2">
+                <button onclick="fillSearch('AI 규제')" class="text-xs bg-white/5 px-3 py-1 rounded-full text-gray-400 hover:text-white transition">🤖 AI 규제</button>
+                <button onclick="fillSearch('저출산')" class="text-xs bg-white/5 px-3 py-1 rounded-full text-gray-400 hover:text-white transition">👶 저출산</button>
+            </div>
+        </section>
+
+        <div id="loaderSection" class="hidden flex-col items-center justify-center py-10">
+            <div class="loader mb-4"></div>
+            <p class="text-gray-300 font-medium animate-pulse text-sm">선택한 국가의 데이터를 분석 중입니다...</p>
+        </div>
+
+        <section id="resultSection" class="hidden max-w-[1400px] mx-auto">
+            <div class="flex items-center justify-between mb-6 border-b border-white/10 pb-4 mx-4">
+                <h2 class="text-xl font-bold text-white">분석 리포트: <span id="queryDisplay" class="text-blue-400"></span></h2>
+            </div>
+            <div id="gridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4"></div>
+        </section>
+    </main>
+
+    <script>
+        // 상태 관리
+        let selectedCountries = ['KR', 'DE', 'US']; // 기본 선택
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const loaderSection = document.getElementById('loaderSection');
+        const resultSection = document.getElementById('resultSection');
+        const gridContainer = document.getElementById('gridContainer');
+
+        // 국가 토글 함수
+        window.toggleCountry = function(code, btn) {
+            if (selectedCountries.includes(code)) {
+                // 이미 있으면 제거 (최소 1개는 유지)
+                if (selectedCountries.length > 1) {
+                    selectedCountries = selectedCountries.filter(c => c !== code);
+                    btn.classList.remove('active');
+                } else {
+                    alert("최소 하나의 국가는 선택해야 합니다.");
+                }
+            } else {
+                // 없으면 추가
+                selectedCountries.push(code);
+                btn.classList.add('active');
+            }
+        };
+
+        window.fillSearch = function(text) {
+            searchInput.value = text;
+            handleSearch();
+        }
+
+        // 🌟 5개국 Mock Data
+        const topicDatabase = {
+            'ai': {
+                'KR': { country: "대한민국", flag: "🇰🇷", overview: { title: "산업 발전 위기론", summary: "규제 완화가 시급하다는 산업계의 목소리가 지배적임.", color: "text-green-400", sentiment: 80, label: "규제 완화" }, articles: [{ media: "조선일보", title: "규제가 발목 잡는다", stance: "반대" }, { media: "한겨레", title: "딥페이크 처벌 강화", stance: "찬성" }] },
+                'DE': { country: "독일", flag: "🇩🇪", overview: { title: "시민 권리 우선", summary: "EU 법안 준수와 시민 데이터 보호를 최우선으로 함.", color: "text-yellow-400", sentiment: 40, label: "규제 강화" }, articles: [{ media: "FAZ", title: "위험한 줄타기", stance: "신중" }, { media: "Spiegel", title: "감시 사회 경고", stance: "찬성" }] },
+                'US': { country: "미국", flag: "🇺🇸", overview: { title: "혁신 vs 규제", summary: "빅테크의 자율 규제 선호와 정부의 반독점 규제 충돌.", color: "text-purple-400", sentiment: 60, label: "갈등 심화" }, articles: [{ media: "WSJ", title: "혁신의 무덤", stance: "반대" }, { media: "NYT", title: "알고리즘 편향", stance: "찬성" }] },
+                'CN': { country: "중국", flag: "🇨🇳", overview: { title: "국가 주도 통제", summary: "알고리즘이 사회주의 가치관을 따라야 함을 명문화.", color: "text-red-500", sentiment: 20, label: "강력 통제" }, articles: [{ media: "인민일보", title: "AI, 사회 안정에 기여해야", stance: "관영" }, { media: "신화통신", title: "알고리즘 추천 관리 규정", stance: "찬성" }] },
+                'RU': { country: "러시아", flag: "🇷🇺", overview: { title: "기술 주권 확보", summary: "서방 기술 의존도를 낮추고 독자 AI 개발에 집중.", color: "text-blue-400", sentiment: 70, label: "자주 노선" }, articles: [{ media: "RT", title: "서방 AI의 편향성 비판", stance: "비판" }, { media: "TASS", title: "국산 AI 개발 가속화", stance: "지지" }] }
+            },
+            'birth': {
+                 'KR': { country: "대한민국", flag: "🇰🇷", overview: { title: "국가 소멸 공포", summary: "현금성 지원 한계, 구조 개혁 요구 빗발침.", color: "text-red-400", sentiment: 95, label: "심각한 위기" }, articles: [{ media: "매경", title: "기업이 나서야", stance: "촉구" }, { media: "경향", title: "노동 시간 단축", stance: "구조개혁" }] },
+                 'DE': { country: "독일", flag: "🇩🇪", overview: { title: "이민자 수용", summary: "부족한 노동력을 이민자로 대체하려는 움직임.", color: "text-blue-400", sentiment: 60, label: "대안 모색" }, articles: [{ media: "Die Welt", title: "이민자만이 살길", stance: "찬성" }, { media: "SZ", title: "통합 정책 실패 우려", stance: "우려" }] },
+                 'US': { country: "미국", flag: "🇺🇸", overview: { title: "비용 문제", summary: "높은 육아/의료 비용이 출산율 저하의 주원인.", color: "text-orange-400", sentiment: 70, label: "비용 부담" }, articles: [{ media: "Fox", title: "가족 가치 붕괴", stance: "보수" }, { media: "WaPo", title: "보육비 지원 절실", stance: "진보" }] },
+                 'CN': { country: "중국", flag: "🇨🇳", overview: { title: "산아 제한의 역설", summary: "세 자녀 정책으로 전환했으나 양육비 부담 여전.", color: "text-red-400", sentiment: 85, label: "정책 전환" }, articles: [{ media: "CCTV", title: "출산 친화 사회 건설", stance: "관영" }, { media: "Global Times", title: "양육비 절감 대책", stance: "지지" }] },
+                 'RU': { country: "러시아", flag: "🇷🇺", overview: { title: "전통 가치 회귀", summary: "다자녀 가정에 '어머니 영웅' 훈장 수여 등 애국심 고취.", color: "text-blue-500", sentiment: 60, label: "애국 장려" }, articles: [{ media: "Izvestia", title: "다자녀 혜택 확대", stance: "지지" }, { media: "Moscow Times", title: "경제 제재와 인구", stance: "우려" }] }
+            }
+            // 기후 데이터는 생략 (필요하면 복사해서 추가 가능)
+        };
+
+        function handleSearch() {
+            const query = searchInput.value.trim().toLowerCase();
+            if (!query) return;
+
+            resultSection.classList.add('hidden');
+            loaderSection.classList.remove('hidden');
+            loaderSection.classList.add('flex');
+
+            setTimeout(() => {
+                loaderSection.classList.add('hidden');
+                loaderSection.classList.remove('flex');
+                
+                // 1. 키워드 확인
+                let topicKey = 'ai'; // 기본값
+                if (query.includes('출산') || query.includes('birth')) topicKey = 'birth';
+                else if (query.includes('기후') || query.includes('climate')) topicKey = 'climate';
+                
+                // 2. 선택된 국가 데이터만 필터링
+                const currentTopicData = topicDatabase[topicKey];
+                const filteredData = selectedCountries.map(code => currentTopicData[code]).filter(d => d !== undefined);
+
+                renderResults(query, filteredData);
+            }, 800);
+        }
+
+        function renderResults(query, dataList) {
+            queryDisplay.textContent = `"${query}"`;
+            gridContainer.innerHTML = '';
+
+            // 🌟 그리드 반응형 클래스 자동 조정
+            const count = dataList.length;
+            gridContainer.className = `grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-${Math.min(count, 3)} xl:grid-cols-${count}`;
+
+            dataList.forEach((data, index) => {
+                let articlesHTML = data.articles.map(article => `
+                    <div class="bg-white/5 backdrop-blur-sm p-3 rounded-lg border border-white/10 mb-2 hover:bg-white/10 transition">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold text-xs text-gray-300">${article.media}</span>
+                            <span class="text-[10px] px-1.5 py-0.5 rounded border border-white/20 bg-white/5">${article.stance}</span>
+                        </div>
+                        <h4 class="font-bold text-white text-sm leading-tight">${article.title}</h4>
+                    </div>
+                `).join('');
+
+                const columnHTML = `
+                    <div class="flex flex-col fade-in bg-black/20 p-4 rounded-2xl border border-white/10" style="animation-delay: ${index * 100}ms">
+                        <div class="flex items-center space-x-2 mb-3 border-b border-white/10 pb-2">
+                            <span class="text-3xl">${data.flag}</span>
+                            <h3 class="font-bold text-lg text-white">${data.country}</h3>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-xl border border-white/10 mb-3">
+                            <h4 class="font-bold text-white mb-1">${data.overview.title}</h4>
+                            <p class="text-xs text-gray-400 mb-3">${data.overview.summary}</p>
+                            <div class="flex justify-between text-xs font-bold ${data.overview.color}">
+                                <span>${data.overview.label}</span>
+                                <span>${data.overview.sentiment}%</span>
+                            </div>
+                            <div class="w-full bg-white/10 rounded-full h-1.5 mt-1">
+                                <div class="bg-current h-1.5 rounded-full" style="width: ${data.overview.sentiment}%"></div>
+                            </div>
+                        </div>
+                        <div>${articlesHTML}</div>
+                    </div>
+                `;
+                gridContainer.innerHTML += columnHTML;
+            });
+
+            resultSection.classList.remove('hidden');
+        }
+
+        searchBtn.addEventListener('click', handleSearch);
+        searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleSearch(); });
+    </script>
+</body>
+</html>
