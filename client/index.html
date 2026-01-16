@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global Frame Check</title>
+    <title>Global Frame Check - Comparative News Framing Analysis</title>
+    <meta name="description" content="Compare how news media in Korea, Germany, and the US frame the same issue differently with nuanced analysis of polarized views.">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        body { font-family: 'Inter', system-ui, sans-serif; }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-600 min-h-screen flex flex-col">
@@ -18,9 +19,9 @@
             <div class="text-xl font-bold flex items-center gap-2">
                 <span>🌍</span> Global Frame Check
             </div>
-            <div class="space-x-6 hidden md:block text-sm font-medium">
-                <a href="#" class="hover:text-blue-400 transition">About</a>
-                <a href="#" class="hover:text-blue-400 transition">Contact</a>
+            <div class="space-x-6 hidden md:flex text-sm font-medium">
+                <a href="#" class="hover:text-blue-400 transition" data-testid="link-about">About</a>
+                <a href="#" class="hover:text-blue-400 transition" data-testid="link-methodology">Methodology</a>
             </div>
         </div>
     </nav>
@@ -28,12 +29,13 @@
     <!-- Hero / Search Section -->
     <header class="flex-grow flex flex-col justify-center items-center px-4 py-16 text-center">
         <h1 class="text-3xl md:text-5xl font-bold text-slate-900 mb-4">Analyze Media Frames Across the Globe</h1>
-        <p class="text-lg text-slate-500 mb-8 max-w-2xl">Compare how news media in Korea, Germany, and the US frame the same issue differently.</p>
+        <p class="text-lg text-slate-500 mb-8 max-w-2xl">Compare how news media in Korea, Germany, and the US frame the same issue differently, highlighting polarized views within each country.</p>
         
         <div class="w-full max-w-2xl relative">
             <input type="text" id="searchInput" placeholder="Enter keyword (e.g., AI Regulation, Climate Change)" 
-                class="w-full pl-6 pr-14 py-4 rounded-full shadow-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent text-lg transition-all" />
-            <button id="searchBtn" class="absolute right-3 top-3 bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-full transition-colors">
+                class="w-full pl-6 pr-14 py-4 rounded-full shadow-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent text-lg transition-all"
+                data-testid="input-search" />
+            <button id="searchBtn" class="absolute right-3 top-3 bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-full transition-colors" data-testid="button-search">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
@@ -53,99 +55,99 @@
         
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <!-- Korea Card -->
-            <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1">
-                <div class="h-2 bg-blue-600"></div> <!-- Distinction Color -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-testid="card-korea">
+                <div class="h-2 bg-blue-600"></div>
                 <div class="p-6">
-                    <div class="flex justify-between items-start mb-4">
+                    <div class="flex justify-between items-start mb-2">
                         <span class="text-4xl">🇰🇷</span>
                         <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded font-semibold">South Korea</span>
                     </div>
+                    <p id="kr-sources" class="text-xs text-gray-400 uppercase tracking-wider font-medium mb-4"></p>
+                    
                     <h3 id="kr-headline" class="text-xl font-bold text-slate-900 mb-2 leading-tight"></h3>
-                    <p class="text-sm text-gray-400 mb-4 font-mono">Source: Major Korean Dailies</p>
                     
                     <div class="mb-4">
-                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Dominant Frame</p>
-                        <p id="kr-frame" class="text-slate-700 font-medium"></p>
+                        <span id="kr-frame" class="inline-block bg-slate-100 text-slate-700 text-xs px-3 py-1 rounded-full font-medium"></span>
                     </div>
 
                     <div class="mb-4 bg-gray-50 p-3 rounded-lg border border-gray-100">
-                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Local Summary</p>
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Local Analysis</p>
                         <p id="kr-summary" class="text-sm text-slate-600 leading-relaxed"></p>
                     </div>
 
                     <div>
                         <div class="flex justify-between text-xs font-bold text-gray-500 mb-1">
                             <span>Sentiment</span>
-                            <span id="kr-sentiment-label" class="text-emerald-600">Mostly Positive</span>
+                            <span id="kr-sentiment-label" class="text-amber-600"></span>
                         </div>
                         <div class="w-full bg-gray-200 rounded-full h-2.5">
-                            <div id="kr-sentiment-bar" class="bg-emerald-500 h-2.5 rounded-full" style="width: 70%"></div>
+                            <div id="kr-sentiment-bar" class="bg-amber-500 h-2.5 rounded-full transition-all duration-500"></div>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- Germany Card -->
-            <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1">
-                <div class="h-2 bg-yellow-500"></div> <!-- Distinction Color -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-testid="card-germany">
+                <div class="h-2 bg-yellow-500"></div>
                 <div class="p-6">
-                    <div class="flex justify-between items-start mb-4">
+                    <div class="flex justify-between items-start mb-2">
                         <span class="text-4xl">🇩🇪</span>
                         <span class="bg-yellow-50 text-yellow-700 text-xs px-2 py-1 rounded font-semibold">Germany</span>
                     </div>
+                    <p id="de-sources" class="text-xs text-gray-400 uppercase tracking-wider font-medium mb-4"></p>
+                    
                     <h3 id="de-headline" class="text-xl font-bold text-slate-900 mb-2 leading-tight"></h3>
-                    <p class="text-sm text-gray-400 mb-4 font-mono">Source: German Public Media</p>
                     
                     <div class="mb-4">
-                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Dominant Frame</p>
-                        <p id="de-frame" class="text-slate-700 font-medium"></p>
+                        <span id="de-frame" class="inline-block bg-slate-100 text-slate-700 text-xs px-3 py-1 rounded-full font-medium"></span>
                     </div>
 
                     <div class="mb-4 bg-gray-50 p-3 rounded-lg border border-gray-100">
-                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Local Summary</p>
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Local Analysis</p>
                         <p id="de-summary" class="text-sm text-slate-600 leading-relaxed"></p>
                     </div>
 
                     <div>
                         <div class="flex justify-between text-xs font-bold text-gray-500 mb-1">
                             <span>Sentiment</span>
-                            <span id="de-sentiment-label" class="text-amber-600">Neutral/Cautious</span>
+                            <span id="de-sentiment-label" class="text-emerald-600"></span>
                         </div>
                         <div class="w-full bg-gray-200 rounded-full h-2.5">
-                            <div id="de-sentiment-bar" class="bg-amber-500 h-2.5 rounded-full" style="width: 60%"></div>
+                            <div id="de-sentiment-bar" class="bg-emerald-500 h-2.5 rounded-full transition-all duration-500"></div>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- US Card -->
-            <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1">
-                <div class="h-2 bg-red-600"></div> <!-- Distinction Color -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-testid="card-us">
+                <div class="h-2 bg-red-600"></div>
                 <div class="p-6">
-                    <div class="flex justify-between items-start mb-4">
+                    <div class="flex justify-between items-start mb-2">
                         <span class="text-4xl">🇺🇸</span>
                         <span class="bg-red-50 text-red-700 text-xs px-2 py-1 rounded font-semibold">United States</span>
                     </div>
+                    <p id="us-sources" class="text-xs text-gray-400 uppercase tracking-wider font-medium mb-4"></p>
+                    
                     <h3 id="us-headline" class="text-xl font-bold text-slate-900 mb-2 leading-tight"></h3>
-                    <p class="text-sm text-gray-400 mb-4 font-mono">Source: Major US Networks</p>
                     
                     <div class="mb-4">
-                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Dominant Frame</p>
-                        <p id="us-frame" class="text-slate-700 font-medium"></p>
+                        <span id="us-frame" class="inline-block bg-slate-100 text-slate-700 text-xs px-3 py-1 rounded-full font-medium"></span>
                     </div>
 
                     <div class="mb-4 bg-gray-50 p-3 rounded-lg border border-gray-100">
-                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Local Summary</p>
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Local Analysis</p>
                         <p id="us-summary" class="text-sm text-slate-600 leading-relaxed"></p>
                     </div>
 
                     <div>
                         <div class="flex justify-between text-xs font-bold text-gray-500 mb-1">
                             <span>Sentiment</span>
-                            <span id="us-sentiment-label" class="text-rose-600">Mixed/Negative</span>
+                            <span id="us-sentiment-label" class="text-rose-600"></span>
                         </div>
                         <div class="w-full bg-gray-200 rounded-full h-2.5">
-                            <div id="us-sentiment-bar" class="bg-rose-500 h-2.5 rounded-full" style="width: 50%"></div>
+                            <div id="us-sentiment-bar" class="bg-rose-500 h-2.5 rounded-full transition-all duration-500"></div>
                         </div>
                     </div>
                 </div>
@@ -156,33 +158,36 @@
     <!-- Footer -->
     <footer class="bg-white border-t border-gray-200 mt-auto">
         <div class="container mx-auto px-4 py-6 text-center text-slate-400 text-sm">
-            &copy; 2024 Global Frame Check. Class Project Demo.
+            &copy; 2024 Global Frame Check. Media & Communication Class Project.
         </div>
     </footer>
 
     <script>
-        // Mock Data
+        // Mock Data with nuanced polarized views
         const MOCK_DATA = {
             korea: {
-                headline: "AI Competitiveness at Risk... Industry Calls for Deregulation",
-                frame: "Economic Growth & Competitiveness",
-                sentimentValue: 70,
-                sentimentLabel: "Mostly Positive",
-                summary: "한국 언론은 AI 산업 발전을 위해 규제 완화가 시급하다는 점을 강조하고 있습니다."
+                sources: "Analyzed: Chosun, Hankyoreh, MK",
+                headline: "AI Competitiveness vs. Ethics... Subtle Tension",
+                frame: "Dominant: Industrial Growth",
+                sentimentValue: 65,
+                sentimentLabel: "Mixed (Pro-Growth Leaning)",
+                summary: "주요 경제지와 보수지는 국가 경쟁력을 위해 규제 완화를 주장하나, 진보 매체는 AI 윤리 가이드라인의 필요성을 역설하며 논조 차이를 보임."
             },
             germany: {
-                headline: "EU AI Act Passed: Citizens' Rights Come First",
-                frame: "Ethics & Data Privacy",
-                sentimentValue: 60,
-                sentimentLabel: "Neutral/Cautious",
-                summary: "독일 언론은 기술 발전보다 시민의 권리 보호와 윤리적 가이드라인을 최우선으로 다룹니다."
+                sources: "Analyzed: FAZ, Der Spiegel, ZDF",
+                headline: "EU AI Act: Balancing Innovation and Rights",
+                frame: "Dominant: Regulatory Safety",
+                sentimentValue: 55,
+                sentimentLabel: "Cautious Optimism",
+                summary: "독일 언론은 시민의 기본권 보호를 최우선 가치로 두지만, 최근 산업계의 우려를 반영하여 스타트업 지원책 필요성도 함께 다루는 추세임."
             },
             us: {
-                headline: "Silicon Valley Warns: Over-regulation Stifles Innovation",
-                frame: "Innovation vs. Regulation Conflict",
-                sentimentValue: 50,
-                sentimentLabel: "Mixed",
-                summary: "미국 언론은 규제가 혁신을 저해할 수 있다는 우려와 빅테크의 입장을 주로 대변합니다."
+                sources: "Analyzed: NYT, WSJ, Fox News",
+                headline: "Silicon Valley Split: Regulation War",
+                frame: "Conflict: Big Tech vs. Civil Society",
+                sentimentValue: 45,
+                sentimentLabel: "Highly Polarized",
+                summary: "WSJ 등 경제지는 혁신 저해를 우려하는 반면, NYT 등 리버럴 매체는 알고리즘 편향성을 지적함. 매체 성향에 따라 프레이밍이 가장 극명하게 갈림."
             }
         };
 
@@ -204,10 +209,11 @@
 
             // 2. Simulate Delay
             setTimeout(() => {
-                // 3. Update Data (Hardcoded for demo as requested)
-                queryTermSpan.textContent = query; // Show whatever user typed
+                // 3. Update Data
+                queryTermSpan.textContent = query;
 
                 // Korea
+                document.getElementById('kr-sources').textContent = MOCK_DATA.korea.sources;
                 document.getElementById('kr-headline').textContent = MOCK_DATA.korea.headline;
                 document.getElementById('kr-frame').textContent = MOCK_DATA.korea.frame;
                 document.getElementById('kr-summary').textContent = MOCK_DATA.korea.summary;
@@ -215,6 +221,7 @@
                 document.getElementById('kr-sentiment-bar').style.width = MOCK_DATA.korea.sentimentValue + '%';
 
                 // Germany
+                document.getElementById('de-sources').textContent = MOCK_DATA.germany.sources;
                 document.getElementById('de-headline').textContent = MOCK_DATA.germany.headline;
                 document.getElementById('de-frame').textContent = MOCK_DATA.germany.frame;
                 document.getElementById('de-summary').textContent = MOCK_DATA.germany.summary;
@@ -222,6 +229,7 @@
                 document.getElementById('de-sentiment-bar').style.width = MOCK_DATA.germany.sentimentValue + '%';
 
                 // US
+                document.getElementById('us-sources').textContent = MOCK_DATA.us.sources;
                 document.getElementById('us-headline').textContent = MOCK_DATA.us.headline;
                 document.getElementById('us-frame').textContent = MOCK_DATA.us.frame;
                 document.getElementById('us-summary').textContent = MOCK_DATA.us.summary;
@@ -233,7 +241,7 @@
                 loadingSection.classList.add('hidden');
                 resultsSection.classList.remove('hidden');
 
-            }, 1500); // 1.5 seconds delay
+            }, 1500);
         }
 
         // Event Listeners

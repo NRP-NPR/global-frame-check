@@ -1,0 +1,60 @@
+I am a Media & Communication student building a web application called "Global Frame Check".
+I need a single-file implementation (HTML + CSS + JS) ready to deploy on Netlify.
+
+**Project Goal:**
+A dashboard that compares how news media in Korea 🇰🇷, Germany 🇩🇪, and the US 🇺🇸 frame the same issue differently, **specifically highlighting the polarized views within each country to avoid hasty generalization.**
+
+**Tech Stack:**
+- Single `index.html` file containing everything.
+- **Tailwind CSS** (via CDN): Use this for a very modern, clean, and professional "journalism" aesthetic.
+- **Vanilla JavaScript**: To handle logic and DOM manipulation.
+
+**Design Guidelines (Jakob's Law Applied):**
+1. **Standard Layout Pattern:**
+   - **Navbar (Top):** Dark navigation bar with Logo ("Global Frame Check") and dummy links (About, Methodology).
+   - **Hero Section:** A clear headline "Analyze Media Frames Across the Globe" and a familiar **Search Bar** (pill-shaped, shadow, search icon) in the center.
+   - **Footer:** Standard footer.
+
+2. **Visual Style (Trustworthy & Professional):**
+   - **Typography:** Use 'Inter' or system sans-serif. Bold headings, readable body text.
+   - **Color Palette:** Slate-50 background. Blue-600 for primary actions.
+   - **Cards:** White background, subtle border, soft shadow.
+   - **Responsiveness:** 3-column grid on desktop, 1-column on mobile.
+
+**Core Features & Data Logic:**
+Since there is no backend, use **Mock Data** stored in a JavaScript object.
+
+1. **Interaction:**
+   - User types "AI Regulation" -> Show Spinner (1.5s) -> Show Results.
+
+2. **Mock Data Specification (Crucial):**
+   Use the following nuanced data to reflect the complex media landscape. **Display the 'source' field visibly in the card.**
+
+   - **South Korea 🇰🇷 Card:**
+     - Sources: "Analyzed: Chosun, Hankyoreh, MK"
+     - Headline: "AI Competitiveness vs. Ethics... Subtle Tension"
+     - Frame: "Dominant: Industrial Growth"
+     - Sentiment: Mixed (Pro-Growth Leaning) / Visual Bar: 65%
+     - Summary (Korean): "주요 경제지와 보수지는 국가 경쟁력을 위해 규제 완화를 주장하나, 진보 매체는 AI 윤리 가이드라인의 필요성을 역설하며 논조 차이를 보임."
+
+   - **Germany 🇩🇪 Card:**
+     - Sources: "Analyzed: FAZ, Der Spiegel, ZDF"
+     - Headline: "EU AI Act: Balancing Innovation and Rights"
+     - Frame: "Dominant: Regulatory Safety"
+     - Sentiment: Cautious Optimism / Visual Bar: 55%
+     - Summary (Korean): "독일 언론은 시민의 기본권 보호를 최우선 가치로 두지만, 최근 산업계의 우려를 반영하여 스타트업 지원책 필요성도 함께 다루는 추세임."
+
+   - **United States 🇺🇸 Card:**
+     - Sources: "Analyzed: NYT, WSJ, Fox News"
+     - Headline: "Silicon Valley Split: Regulation War"
+     - Frame: "Conflict: Big Tech vs. Civil Society"
+     - Sentiment: Highly Polarized / Visual Bar: 45%
+     - Summary (Korean): "WSJ 등 경제지는 혁신 저해를 우려하는 반면, NYT 등 리버럴 매체는 알고리즘 편향성을 지적함. 매체 성향에 따라 프레이밍이 가장 극명하게 갈림."
+
+3. **Card UI Layout:**
+   - Top: Flag icon + Country Name
+   - **Sub-header: Display the 'Sources' text in small, gray, uppercase font (e.g., "ANALYZED: NYT, WSJ").**
+   - Middle: Headline (Bold) + Frame Tag (e.g., "Focus: Economic Growth").
+   - Bottom: Summary text + Sentiment Bar.
+
+Generate the complete code in a single index.html file.
