@@ -1,0 +1,80 @@
+I am a Media & Communication student building a web application called "Global Frame Check" for a class project.
+I need a single-file implementation (HTML + CSS + JS) ready to deploy on Netlify.
+
+**Project Goal:**
+A dashboard that compares how news media in Korea 🇰🇷, Germany 🇩🇪, and the US 🇺🇸 frame the same issue differently.
+
+**Tech Stack:**
+- Single `index.html` file containing everything.
+- **Tailwind CSS** (via CDN): Use this for a very modern, clean, and professional "journalism" aesthetic.
+- **Vanilla JavaScript**: To handle logic and DOM manipulation.
+
+**Core Features (Simulation Mode):**
+Since there is no backend, use **Mock Data** stored in a JavaScript object to simulate the analysis result.
+
+1. **UI Layout:**
+   - **Header:** Title "Global Frame Check" with a subtitle "Comparative News Framing Analysis".
+   - **Search Section:** A large, centered search bar with placeholder "Enter keyword (e.g., AI Regulation, Climate Change)".
+   - **Results Section:** A 3-column grid layout (Cards) for Korea, Germany, and the US. This section is hidden initially and appears after searching.
+
+2. **Interaction Flow:**
+   - User types "AI Regulation" (or any text) and hits Enter/Search.
+   - Show a **loading spinner** with text "Analyzing global media sources..." for 1.5 seconds to simulate processing.
+   - Then, display the results cards.
+
+3. **Mock Data Content (Hardcoded for Demo):**
+   Regardless of what the user types, display this specific "AI Regulation" analysis data for the demo:
+   
+   - **Korea 🇰🇷 Card:**
+     - Headline: "AI Competitiveness at Risk... Industry Calls for Deregulation"
+     - Frame: "Economic Growth & Competitiveness"
+     - Sentiment: Mostly Positive (Show a visual bar: 70% Positive)
+     - Summary (in Korean): "한국 언론은 AI 산업 발전을 위해 규제 완화가 시급하다는 점을 강조하고 있습니다."
+   
+   - **Germany 🇩🇪 Card:**
+     - Headline: "EU AI Act Passed: Citizens' Rights Come First"
+     - Frame: "Ethics & Data Privacy"
+     - Sentiment: Neutral/Cautious (Show a visual bar: 60% Neutral)
+     - Summary (in Korean): "독일 언론은 기술 발전보다 시민의 권리 보호와 윤리적 가이드라인을 최우선으로 다룹니다."
+
+   - **US 🇺🇸 Card:**
+     - Headline: "Silicon Valley Warns: Over-regulation Stifles Innovation"
+     - Frame: "Innovation vs. Regulation Conflict"
+     - Sentiment: Mixed (Show a visual bar: 50% Negative)
+     - Summary (in Korean): "미국 언론은 규제가 혁신을 저해할 수 있다는 우려와 빅테크의 입장을 주로 대변합니다."
+
+**Design Requirements:**
+- Use a clean font (sans-serif).
+- Use distinct colors for each country's card border or header to make them distinguishable.
+- Make it fully responsive (mobile-friendly).
+**Design Guidelines (Jakob's Law Applied):**
+1.  **Standard Layout Pattern:**
+    * **Navbar (Top):** Create a standard dark navigation bar with the Logo ("Global Frame Check") on the left and dummy links ("About", "Contact") on the right. This makes it look like a legitimate service.
+    * **Hero Section:** A clear section with a headline "Analyze Media Frames Across the Globe" and a familiar **Search Bar** (pill-shaped, shadow, search icon) in the center.
+    * **Footer:** A standard footer with copyright text.
+
+2.  **Familiar Card Design:**
+    * Use a standard "News Card" layout for the results: Image placeholder at the top, Headline in bold, Date/Source in gray, and the analysis content below.
+    * Users expect clickable elements to look clickable. Add hover effects (slight lift or shadow increase) to the cards.
+
+**Functionality (Simulation Mode):**
+* **Input:** User types a keyword (e.g., "AI Regulation").
+* **Process:** Simulate a loading state (spinner) for 1.5 seconds.
+* **Output:** Render 3 cards (Korea, Germany, US) using the **Mock Data** below.
+
+**Mock Data (Hardcoded for Demo):**
+(Use the same "AI Regulation" data as before for Korea, Germany, and US, including Headlines, Frame summaries, and Sentiment bars).
+
+**Visual Style & Responsiveness (Refined):**
+1. **Typography:** Use 'Inter' or system sans-serif fonts. Headings should be bold and dark (Slate-900), body text should be legible gray (Slate-600) for high readability like Medium or NYT.
+2. **Color Palette (Trustworthy):**
+   - Background: Very light gray (Slate-50) to reduce eye strain.
+   - Accents: Use a professional Blue (Blue-600) for primary actions (buttons, links).
+   - Sentiment Colors: Emerald-500 for Positive, Rose-500 for Negative, Amber-500 for Neutral.
+3. **Jakob's Law Details:**
+   - **Shadows:** Use soft, diffused shadows (`shadow-lg`) for the search bar and cards to give them depth (Elevation).
+   - **Borders:** Subtle borders (`border-gray-200`) to define boundaries clearly without being harsh.
+   - **Feedback:** Input fields should have a clear focus ring (Blue outline) when clicked.
+4. **Responsiveness:**
+   - On Mobile: Stack the cards vertically (1 column).
+   - On Desktop: Display a 3-column grid. Ensure adequate whitespace (padding) so the content breathes.
