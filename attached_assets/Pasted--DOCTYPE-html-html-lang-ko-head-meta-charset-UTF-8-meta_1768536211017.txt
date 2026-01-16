@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Frame Check - 세상을 읽는 3가지 시선</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script type="module" src="https://unpkg.com/@spline-tool/viewer@1.9.59/build/spline-viewer.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* 3D 배경 고정 (핵심!) */
+        #spline-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* 맨 뒤로 보내기 */
+        }
+
+        /* 애니메이션 */
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; opacity: 0; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* 유리 질감 스크롤바 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+        
+        .loader {
+            border: 4px solid rgba(255,255,255,0.1);
+            border-top: 4px solid #3b82f6;
+            border-radius: 50%;
+            width: 40px; height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="text-white min-h-screen relative overflow-x-hidden">
+
+    <div id="spline-bg">
+        <spline-viewer url="https://my.spline.design/globedatatransfer-N0jBYd2xAoheU1IS2n5K1BD2/"></spline-viewer>
+    </div>
+
+    <div class="absolute inset-0 bg-black/40 pointer-events-none z-0"></div>
+
+    <nav class="relative z-10 border-b border-white/10 bg-black/20 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl">🌍</span>
+                    <span class="font-bold text-xl tracking-tight text-white">Global Frame Check</span>
+                </div>
+                <div class="text-xs font-medium text-gray-300 bg-white/10 px-3 py-1 rounded-full border border-white/10">
+                    Hanyang Univ. Media & Communication
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="relative z-10 flex-grow pt-20 pb-20 px-4">
+        
+        <section class="max-w-4xl mx-auto text-center mb-20">
+            <span class="inline-block py-1 px-3 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 text-sm font-bold mb-6 backdrop-blur-sm">
+                ✨ 뉴스 프레이밍 분석기 v1.0
+            </span>
+            <h1 class="text-5xl md:text-7xl font-black text-white mb-6 leading-tight drop-shadow-2xl">
+                세상을 읽는<br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
+                    3가지 시선
+                </span>
+            </h1>
+            <p class="text-lg text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed drop-shadow-md">
+                한국, 독일, 미국 언론의 숨겨진 의도를 AI가 분석합니다.<br/>
+                3D로 펼쳐지는 뉴스 데이터를 경험해보세요.
+            </p>
+            
+            <div class="relative max-w-xl mx-auto group">
+                <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+                    <svg class="h-6 w-6 text-gray-400 group-focus-within:text-blue-400 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+                <input type="text" id="searchInput" 
+                    class="block w-full pl-14 pr-32 py-5 bg-white/10 border border-white/20 rounded-2xl text-xl text-white placeholder-gray-400 shadow-2xl backdrop-blur-xl focus:outline-none focus:bg-white/20 focus:border-blue-400 focus:ring-4 focus:ring-blue-500/20 transition-all duration-300" 
+                    placeholder="키워드 입력 (예: AI 규제, 저출산)">
+                <button id="searchBtn" class="absolute right-2 top-2 bottom-2 bg-blue-600 hover:bg-blue-500 text-white px-6 rounded-xl font-bold transition duration-200 shadow-lg border border-white/10">
+                    분석하기
+                </button>
+            </div>
+            
+            <div class="mt-6 flex justify-center gap-3 flex-wrap">
+                <button onclick="fillSearch('AI 규제')" class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300 hover:bg-white/20 transition backdrop-blur-md">🤖 AI 규제</button>
+                <button onclick="fillSearch('저출산')" class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300 hover:bg-white/20 transition backdrop-blur-md">👶 저출산</button>
+                <button onclick="fillSearch('기후 변화')" class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300 hover:bg-white/20 transition backdrop-blur-md">🌍 기후 변화</button>
+            </div>
+        </section>
+
+        <div id="loaderSection" class="hidden flex-col items-center justify-center py-10">
+            <div class="loader mb-4"></div>
+            <p class="text-gray-300 font-medium animate-pulse">글로벌 뉴스 데이터를 수집 중입니다...</p>
+        </div>
+
+        <section id="resultSection" class="hidden max-w-7xl mx-auto pb-20">
+            <div class="flex items-center justify-between mb-8 border-b border-white/10 pb-4 mx-4 lg:mx-0">
+                <h2 class="text-2xl font-bold text-white">분석 리포트: <span id="queryDisplay" class="text-blue-400"></span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                </div>
+        </section>
+    </main>
+
+    <footer class="relative z-10 border-t border-white/10 py-8 text-center text-gray-500 text-sm bg-black/20 backdrop-blur-md">
+        <p>&copy; 2026 Global Frame Check. Powered by Spline & Vibe Coding.</p>
+    </footer>
+
+    <script>
+        // DOM 요소
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const loaderSection = document.getElementById('loaderSection');
+        const resultSection = document.getElementById('resultSection');
+        const queryDisplay = document.getElementById('queryDisplay');
+        const resultGrid = resultSection.querySelector('.grid');
+
+        // 추천 검색어 클릭 시 입력
+        function fillSearch(text) {
+            searchInput.value = text;
+            handleSearch(); // 바로 검색 실행
+        }
+
+        // Mock Data (동일함)
+        const topicDatabase = {
+            'ai': [
+                {
+                    country: "대한민국", flag: "🇰🇷",
+                    articles: [
+                        { media: "조선일보", stance: "보수", stanceColor: "bg-red-500/20 text-red-200 border-red-500/30", topicStance: "규제 반대", topicColor: "text-orange-300", title: "규제가 스타트업 발목... 골든타임 놓칠 위기", tags: ["#국가경쟁력", "#산업성장"] },
+                        { media: "한겨레", stance: "진보", stanceColor: "bg-blue-500/20 text-blue-200 border-blue-500/30", topicStance: "규제 찬성", topicColor: "text-green-300", title: "AI 딥페이크 공포, 강력한 윤리 가이드라인 시급", tags: ["#인권보호", "#사회안전"] }
+                    ]
+                },
+                {
+                    country: "독일", flag: "🇩🇪",
+                    articles: [
+                        { media: "FAZ", stance: "보수", stanceColor: "bg-red-500/20 text-red-200 border-red-500/30", topicStance: "신중론", topicColor: "text-gray-300", title: "EU AI 법안, 혁신과 규제 사이의 위험한 줄타기", tags: ["#기술주권", "#유럽표준"] },
+                        { media: "Der Spiegel", stance: "진보", stanceColor: "bg-blue-500/20 text-blue-200 border-blue-500/30", topicStance: "시민 권리", topicColor: "text-green-300", title: "개인정보는 타협 불가: 빅테크 감시 강화해야", tags: ["#데이터보호", "#기본권"] }
+                    ]
+                },
+                {
+                    country: "미국", flag: "🇺🇸",
+                    articles: [
+                        { media: "WSJ", stance: "보수", stanceColor: "bg-red-500/20 text-red-200 border-red-500/30", topicStance: "시장 자유", topicColor: "text-orange-300", title: "유럽의 규제는 혁신의 무덤... 미국은 달라야", tags: ["#시장경제", "#빅테크옹호"] },
+                        { media: "NYT", stance: "진보", stanceColor: "bg-blue-500/20 text-blue-200 border-blue-500/30", topicStance: "양면성", topicColor: "text-gray-300", title: "안전 없는 혁신은 재앙... 실리콘밸리의 딜레마", tags: ["#알고리즘편향", "#공공이익"] }
+                    ]
+                }
+            ],
+            // (저출산, 기후 데이터는 위와 동일한 구조지만 다크모드 색상만 조정하면 됨. 
+            // 여기서는 길이상 생략했지만, 이전 코드의 데이터 그대로 쓰면 작동함)
+            'birth': [
+                 {
+                    country: "대한민국", flag: "🇰🇷",
+                    articles: [
+                        { media: "매일경제", stance: "경제", stanceColor: "bg-gray-500/20 text-gray-200 border-gray-500/30", topicStance: "위기론", topicColor: "text-red-300", title: "국가 소멸 비상... 현금성 지원만으로는 한계", tags: ["#인구절벽", "#경제위기"] },
+                        { media: "경향신문", stance: "진보", stanceColor: "bg-blue-500/20 text-blue-200 border-blue-500/30", topicStance: "구조 개혁", topicColor: "text-green-300", title: "아이 낳을 수 없는 사회... 노동 시간부터 줄여야", tags: ["#워라밸", "#성평등"] }
+                    ]
+                },
+                 {
+                    country: "독일", flag: "🇩🇪",
+                    articles: [
+                        { media: "Die Welt", stance: "보수", stanceColor: "bg-red-500/20 text-red-200 border-red-500/30", topicStance: "이민 확대", topicColor: "text-blue-300", title: "숙련 이민자 유치만이 살 길... 노동 시장 개방", tags: ["#이민정책", "#노동력확보"] },
+                        { media: "Süddeutsche", stance: "진보", stanceColor: "bg-blue-500/20 text-blue-200 border-blue-500/30", topicStance: "복지 강화", topicColor: "text-green-300", title: "보육 시설 확충 없는 출산 장려는 공허한 외침", tags: ["#공공보육", "#가족지원"] }
+                    ]
+                },
+                 {
+                    country: "미국", flag: "🇺🇸",
+                    articles: [
+                        { media: "Fox News", stance: "보수", stanceColor: "bg-red-500/20 text-red-200 border-red-500/30", topicStance: "가치관", topicColor: "text-gray-300", title: "전통적 가족 가치의 붕괴가 출산율 하락의 원인", tags: ["#가족가치", "#문화전쟁"] },
+                        { media: "Washington Post", stance: "진보", stanceColor: "bg-blue-500/20 text-blue-200 border-blue-500/30", topicStance: "비용 문제", topicColor: "text-orange-300", title: "비싼 육아 비용이 중산층을 아이 없이 만든다", tags: ["#양육비용", "#경제적부담"] }
+                    ]
+                }
+            ],
+            'climate': [
+                 {
+                    country: "대한민국", flag: "🇰🇷",
+                    articles: [
+                        { media: "한경", stance: "경제", stanceColor: "bg-gray-500/20 text-gray-200 border-gray-500/30", topicStance: "속도 조절", topicColor: "text-orange-300", title: "급격한 탄소세, 수출 기업에 치명타... 속도 조절 필요", tags: ["#산업보호", "#수출경쟁력"] },
+                        { media: "오마이뉴스", stance: "진보", stanceColor: "bg-blue-500/20 text-blue-200 border-blue-500/30", topicStance: "행동 촉구", topicColor: "text-green-300", title: "기후 악당 오명 벗어야... 재생에너지 100% 시급", tags: ["#RE100", "#기후정의"] }
+                    ]
+                },
+                 {
+                    country: "독일", flag: "🇩🇪",
+                    articles: [
+                        { media: "ZDF", stance: "중도", stanceColor: "bg-gray-500/20 text-gray-200 border-gray-500/30", topicStance: "법적 의무", topicColor: "text-green-300", title: "기후 보호법 위헌 판결... 미래 세대 자유 침해 안돼", tags: ["#헌법재판소", "#미래세대"] },
+                        { media: "Bild", stance: "보수", stanceColor: "bg-red-500/20 text-red-200 border-red-500/30", topicStance: "비용 비판", topicColor: "text-red-300", title: "난방비 폭탄에 시민 분노... 친환경의 비싼 대가", tags: ["#에너지비용", "#물가상승"] }
+                    ]
+                },
+                 {
+                    country: "미국", flag: "🇺🇸",
+                    articles: [
+                         { media: "Fox News", stance: "보수", stanceColor: "bg-red-500/20 text-red-200 border-red-500/30", topicStance: "일자리", topicColor: "text-red-300", title: "급진적 기후 정책이 미국의 에너지 독립과 일자리 위협", tags: ["#에너지독립", "#일자리"] },
+                        { media: "CNN", stance: "진보", stanceColor: "bg-blue-500/20 text-blue-200 border-blue-500/30", topicStance: "생존 문제", topicColor: "text-green-300", title: "허리케인과 산불의 습격... 선택이 아닌 생존의 문제", tags: ["#기상이변", "#재난대응"] }
+                    ]
+                }
+            ]
+        };
+
+        // 검색 로직
+        function handleSearch() {
+            const query = searchInput.value.trim().toLowerCase();
+            if (!query) return;
+
+            resultSection.classList.add('hidden');
+            loaderSection.classList.remove('hidden');
+            loaderSection.classList.add('flex');
+
+            setTimeout(() => {
+                loaderSection.classList.add('hidden');
+                loaderSection.classList.remove('flex');
+                
+                let selectedData = null;
+                if (query.includes('ai') || query.includes('규제')) selectedData = topicDatabase['ai'];
+                else if (query.includes('출산') || query.includes('인구')) selectedData = topicDatabase['birth'];
+                else if (query.includes('기후') || query.includes('환경')) selectedData = topicDatabase['climate'];
+                else {
+                    alert("📢 체험판 안내: 'AI 규제', '저출산', '기후 변화' 키워드만 지원합니다.");
+                    return;
+                }
+                renderResults(query, selectedData);
+            }, 1000);
+        }
+
+        function renderResults(query, dataList) {
+            queryDisplay.textContent = `"${query}"`;
+            resultGrid.innerHTML = '';
+
+            dataList.forEach((countryData, index) => {
+                let articlesHTML = '';
+                countryData.articles.forEach(article => {
+                    const tagsHTML = article.tags.map(tag => 
+                        `<span class="text-[10px] bg-white/10 text-gray-300 px-2 py-1 rounded-full mr-1 border border-white/5">${tag}</span>`
+                    ).join('');
+
+                    // 카드 디자인: 유리 질감 (bg-white/5, backdrop-blur-md)
+                    articlesHTML += `
+                        <div class="bg-white/5 backdrop-blur-md p-4 rounded-xl border border-white/10 shadow-lg mb-4 hover:bg-white/10 transition-all duration-300">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-bold text-sm text-gray-200">${article.media}</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${article.stanceColor}">${article.stance}</span>
+                            </div>
+                            <h4 class="font-bold text-white text-sm leading-snug mb-3 break-keep">
+                                ${article.title}
+                            </h4>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold ${article.topicColor}">${article.topicStance}</span>
+                            </div>
+                            <div class="flex flex-wrap gap-y-1">
+                                ${tagsHTML}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                const columnHTML = `
+                    <div class="flex flex-col fade-in p-4 rounded-2xl border border-white/5 bg-black/20" style="animation-delay: ${index * 150}ms">
+                        <div class="flex items-center space-x-2 mb-4 pb-2 border-b border-white/10">
+                            <span class="text-3xl bg-white/10 rounded-full p-1">${countryData.flag}</span>
+                            <h3 class="font-bold text-lg text-gray-100">${countryData.country}</h3>
+                        </div>
+                        <div class="space-y-2">
+                            ${articlesHTML}
+                        </div>
+                    </div>
+                `;
+                resultGrid.innerHTML += columnHTML;
+            });
+
+            resultSection.classList.remove('hidden');
+        }
+
+        searchBtn.addEventListener('click', handleSearch);
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleSearch();
+        });
+    </script>
+</body>
+</html>
