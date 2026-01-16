@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Global Frame Check - Comparative News Framing Analysis</title>
-    <meta name="description" content="Compare how news media in Korea, Germany, and the US frame the same issue differently with nuanced analysis of polarized views.">
+    <meta name="description" content="Compare how news media in Korea, Germany, and the US frame the same issue differently with deep AI-powered article analysis.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -27,9 +27,9 @@
     </nav>
 
     <!-- Hero / Search Section -->
-    <header class="flex-grow flex flex-col justify-center items-center px-4 py-16 text-center">
+    <header id="heroSection" class="flex-grow flex flex-col justify-center items-center px-4 py-16 text-center">
         <h1 class="text-3xl md:text-5xl font-bold text-slate-900 mb-4">Analyze Media Frames Across the Globe</h1>
-        <p class="text-lg text-slate-500 mb-8 max-w-2xl">Compare how news media in Korea, Germany, and the US frame the same issue differently, highlighting polarized views within each country.</p>
+        <p class="text-lg text-slate-500 mb-8 max-w-2xl">Deep AI-powered analysis of how Korea, Germany, and the US frame the same issue differently.</p>
         
         <div class="w-full max-w-2xl relative">
             <input type="text" id="searchInput" placeholder="Enter keyword (e.g., AI Regulation, Climate Change)" 
@@ -51,103 +51,190 @@
 
     <!-- Results Section (Hidden by default) -->
     <main id="resultsSection" class="hidden container mx-auto px-4 pb-20">
-        <h2 class="text-2xl font-bold text-slate-900 mb-8 border-b pb-4">Analysis Results: <span id="queryTerm" class="text-blue-600"></span></h2>
+        <!-- Results Header -->
+        <div class="flex items-center justify-between mb-8 border-b pb-4">
+            <h2 class="text-2xl font-bold text-slate-900">Analysis: <span id="queryTerm" class="text-blue-600"></span></h2>
+            <button id="newSearchBtn" class="text-sm text-blue-600 hover:text-blue-700 font-medium flex items-center gap-1" data-testid="button-new-search">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                New Search
+            </button>
+        </div>
         
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Korea Card -->
-            <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-testid="card-korea">
-                <div class="h-2 bg-blue-600"></div>
-                <div class="p-6">
-                    <div class="flex justify-between items-start mb-2">
-                        <span class="text-4xl">🇰🇷</span>
-                        <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded font-semibold">South Korea</span>
-                    </div>
-                    <p id="kr-sources" class="text-xs text-gray-400 uppercase tracking-wider font-medium mb-4"></p>
-                    
-                    <h3 id="kr-headline" class="text-xl font-bold text-slate-900 mb-2 leading-tight"></h3>
-                    
-                    <div class="mb-4">
-                        <span id="kr-frame" class="inline-block bg-slate-100 text-slate-700 text-xs px-3 py-1 rounded-full font-medium"></span>
-                    </div>
-
-                    <div class="mb-4 bg-gray-50 p-3 rounded-lg border border-gray-100">
-                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Local Analysis</p>
-                        <p id="kr-summary" class="text-sm text-slate-600 leading-relaxed"></p>
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between text-xs font-bold text-gray-500 mb-1">
-                            <span>Sentiment</span>
-                            <span id="kr-sentiment-label" class="text-amber-600"></span>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Korea Column -->
+            <div class="space-y-4" data-testid="column-korea">
+                <!-- Country Header -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-3xl">🇰🇷</span>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-lg">South Korea</h3>
+                            <p class="text-xs text-gray-400 uppercase tracking-wider">Chosun, Hankyoreh, MK</p>
                         </div>
-                        <div class="w-full bg-gray-200 rounded-full h-2.5">
-                            <div id="kr-sentiment-bar" class="bg-amber-500 h-2.5 rounded-full transition-all duration-500"></div>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">경제지와 진보 매체 간 AI 규제에 대한 첨예한 논조 대립이 관찰됨.</p>
+                </div>
+
+                <!-- Article 1 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow" data-testid="card-korea-article-1">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm font-semibold text-slate-700">Chosun Ilbo</span>
+                        <span class="text-xs text-gray-400">Jan 15, 2024</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mb-3 leading-snug">"Startups Are Dying Due to Red Tape"</h4>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-red-100 text-red-700">Conservative</span>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-orange-100 text-orange-700">Anti-Regulation</span>
+                    </div>
+                    <div class="border-t border-gray-100 pt-4">
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Key Frame</p>
+                        <p class="text-sm text-slate-600 mb-3">Excessive regulation threatens Korea's AI competitiveness against China.</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#Competitiveness</span>
+                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#Startups</span>
+                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#Deregulation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Article 2 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow" data-testid="card-korea-article-2">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm font-semibold text-slate-700">Hankyoreh</span>
+                        <span class="text-xs text-gray-400">Jan 14, 2024</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mb-3 leading-snug">"AI Ethics Guidelines Are Urgent to Prevent Deepfakes"</h4>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700">Liberal</span>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">Pro-Regulation</span>
+                    </div>
+                    <div class="border-t border-gray-100 pt-4">
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Key Frame</p>
+                        <p class="text-sm text-slate-600 mb-3">Without ethical guardrails, AI-generated misinformation will erode public trust.</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#Ethics</span>
+                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#Deepfakes</span>
+                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#PublicTrust</span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Germany Card -->
-            <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-testid="card-germany">
-                <div class="h-2 bg-yellow-500"></div>
-                <div class="p-6">
-                    <div class="flex justify-between items-start mb-2">
-                        <span class="text-4xl">🇩🇪</span>
-                        <span class="bg-yellow-50 text-yellow-700 text-xs px-2 py-1 rounded font-semibold">Germany</span>
-                    </div>
-                    <p id="de-sources" class="text-xs text-gray-400 uppercase tracking-wider font-medium mb-4"></p>
-                    
-                    <h3 id="de-headline" class="text-xl font-bold text-slate-900 mb-2 leading-tight"></h3>
-                    
-                    <div class="mb-4">
-                        <span id="de-frame" class="inline-block bg-slate-100 text-slate-700 text-xs px-3 py-1 rounded-full font-medium"></span>
-                    </div>
-
-                    <div class="mb-4 bg-gray-50 p-3 rounded-lg border border-gray-100">
-                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Local Analysis</p>
-                        <p id="de-summary" class="text-sm text-slate-600 leading-relaxed"></p>
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between text-xs font-bold text-gray-500 mb-1">
-                            <span>Sentiment</span>
-                            <span id="de-sentiment-label" class="text-emerald-600"></span>
+            <!-- Germany Column -->
+            <div class="space-y-4" data-testid="column-germany">
+                <!-- Country Header -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-3xl">🇩🇪</span>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-lg">Germany</h3>
+                            <p class="text-xs text-gray-400 uppercase tracking-wider">FAZ, Der Spiegel, ZDF</p>
                         </div>
-                        <div class="w-full bg-gray-200 rounded-full h-2.5">
-                            <div id="de-sentiment-bar" class="bg-emerald-500 h-2.5 rounded-full transition-all duration-500"></div>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">EU AI Act 중심으로 혁신과 시민권 보호 간 균형점을 모색하는 보도 경향.</p>
+                </div>
+
+                <!-- Article 1 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow" data-testid="card-germany-article-1">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm font-semibold text-slate-700">FAZ</span>
+                        <span class="text-xs text-gray-400">Jan 16, 2024</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mb-3 leading-snug">"Innovation Must Respect EU Laws"</h4>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-red-100 text-red-700">Conservative</span>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700">Neutral/Pro</span>
+                    </div>
+                    <div class="border-t border-gray-100 pt-4">
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Key Frame</p>
+                        <p class="text-sm text-slate-600 mb-3">The EU's balanced approach can serve as a global regulatory model.</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#EUAIAct</span>
+                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#Innovation</span>
+                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#Compliance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Article 2 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow" data-testid="card-germany-article-2">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm font-semibold text-slate-700">Der Spiegel</span>
+                        <span class="text-xs text-gray-400">Jan 15, 2024</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mb-3 leading-snug">"Citizens' Data Privacy Is Non-Negotiable"</h4>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700">Liberal</span>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">Pro-Regulation</span>
+                    </div>
+                    <div class="border-t border-gray-100 pt-4">
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Key Frame</p>
+                        <p class="text-sm text-slate-600 mb-3">Individual data rights must take precedence over corporate AI ambitions.</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#DataPrivacy</span>
+                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#GDPR</span>
+                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#CitizenRights</span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- US Card -->
-            <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-testid="card-us">
-                <div class="h-2 bg-red-600"></div>
-                <div class="p-6">
-                    <div class="flex justify-between items-start mb-2">
-                        <span class="text-4xl">🇺🇸</span>
-                        <span class="bg-red-50 text-red-700 text-xs px-2 py-1 rounded font-semibold">United States</span>
-                    </div>
-                    <p id="us-sources" class="text-xs text-gray-400 uppercase tracking-wider font-medium mb-4"></p>
-                    
-                    <h3 id="us-headline" class="text-xl font-bold text-slate-900 mb-2 leading-tight"></h3>
-                    
-                    <div class="mb-4">
-                        <span id="us-frame" class="inline-block bg-slate-100 text-slate-700 text-xs px-3 py-1 rounded-full font-medium"></span>
-                    </div>
-
-                    <div class="mb-4 bg-gray-50 p-3 rounded-lg border border-gray-100">
-                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Local Analysis</p>
-                        <p id="us-summary" class="text-sm text-slate-600 leading-relaxed"></p>
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between text-xs font-bold text-gray-500 mb-1">
-                            <span>Sentiment</span>
-                            <span id="us-sentiment-label" class="text-rose-600"></span>
+            <!-- USA Column -->
+            <div class="space-y-4" data-testid="column-usa">
+                <!-- Country Header -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-3xl">🇺🇸</span>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-lg">United States</h3>
+                            <p class="text-xs text-gray-400 uppercase tracking-wider">NYT, WSJ, Fox News</p>
                         </div>
-                        <div class="w-full bg-gray-200 rounded-full h-2.5">
-                            <div id="us-sentiment-bar" class="bg-rose-500 h-2.5 rounded-full transition-all duration-500"></div>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">매체 성향에 따라 빅테크 옹호 vs. 시민사회 보호 프레임이 극명하게 대립.</p>
+                </div>
+
+                <!-- Article 1 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow" data-testid="card-usa-article-1">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm font-semibold text-slate-700">Wall Street Journal</span>
+                        <span class="text-xs text-gray-400">Jan 16, 2024</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mb-3 leading-snug">"EU's New Law Is a Warning Sign for US Tech"</h4>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-red-100 text-red-700">Conservative</span>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-orange-100 text-orange-700">Anti-Regulation</span>
+                    </div>
+                    <div class="border-t border-gray-100 pt-4">
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Key Frame</p>
+                        <p class="text-sm text-slate-600 mb-3">Overregulation in Europe could stifle American tech innovation globally.</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#BigTech</span>
+                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#FreeMarket</span>
+                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#Overregulation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Article 2 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow" data-testid="card-usa-article-2">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm font-semibold text-slate-700">New York Times</span>
+                        <span class="text-xs text-gray-400">Jan 15, 2024</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mb-3 leading-snug">"Balancing Safety and Growth Is the Ultimate Challenge"</h4>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700">Liberal</span>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-700">Mixed</span>
+                    </div>
+                    <div class="border-t border-gray-100 pt-4">
+                        <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Key Frame</p>
+                        <p class="text-sm text-slate-600 mb-3">Thoughtful regulation can protect citizens while preserving innovation capacity.</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#Balance</span>
+                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#Safety</span>
+                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#Growth</span>
                         </div>
                     </div>
                 </div>
@@ -163,85 +250,41 @@
     </footer>
 
     <script>
-        // Mock Data with nuanced polarized views
-        const MOCK_DATA = {
-            korea: {
-                sources: "Analyzed: Chosun, Hankyoreh, MK",
-                headline: "AI Competitiveness vs. Ethics... Subtle Tension",
-                frame: "Dominant: Industrial Growth",
-                sentimentValue: 65,
-                sentimentLabel: "Mixed (Pro-Growth Leaning)",
-                summary: "주요 경제지와 보수지는 국가 경쟁력을 위해 규제 완화를 주장하나, 진보 매체는 AI 윤리 가이드라인의 필요성을 역설하며 논조 차이를 보임."
-            },
-            germany: {
-                sources: "Analyzed: FAZ, Der Spiegel, ZDF",
-                headline: "EU AI Act: Balancing Innovation and Rights",
-                frame: "Dominant: Regulatory Safety",
-                sentimentValue: 55,
-                sentimentLabel: "Cautious Optimism",
-                summary: "독일 언론은 시민의 기본권 보호를 최우선 가치로 두지만, 최근 산업계의 우려를 반영하여 스타트업 지원책 필요성도 함께 다루는 추세임."
-            },
-            us: {
-                sources: "Analyzed: NYT, WSJ, Fox News",
-                headline: "Silicon Valley Split: Regulation War",
-                frame: "Conflict: Big Tech vs. Civil Society",
-                sentimentValue: 45,
-                sentimentLabel: "Highly Polarized",
-                summary: "WSJ 등 경제지는 혁신 저해를 우려하는 반면, NYT 등 리버럴 매체는 알고리즘 편향성을 지적함. 매체 성향에 따라 프레이밍이 가장 극명하게 갈림."
-            }
-        };
-
         // DOM Elements
         const searchInput = document.getElementById('searchInput');
         const searchBtn = document.getElementById('searchBtn');
+        const newSearchBtn = document.getElementById('newSearchBtn');
         const loadingSection = document.getElementById('loadingSection');
         const resultsSection = document.getElementById('resultsSection');
+        const heroSection = document.getElementById('heroSection');
         const queryTermSpan = document.getElementById('queryTerm');
 
         function performSearch() {
             const query = searchInput.value.trim();
             if (!query) return;
 
-            // 1. Reset UI
+            // Hide hero, show loading
+            heroSection.classList.add('hidden');
             resultsSection.classList.add('hidden');
             loadingSection.classList.remove('hidden');
             loadingSection.classList.add('flex');
 
-            // 2. Simulate Delay
+            // Simulate delay
             setTimeout(() => {
-                // 3. Update Data
                 queryTermSpan.textContent = query;
 
-                // Korea
-                document.getElementById('kr-sources').textContent = MOCK_DATA.korea.sources;
-                document.getElementById('kr-headline').textContent = MOCK_DATA.korea.headline;
-                document.getElementById('kr-frame').textContent = MOCK_DATA.korea.frame;
-                document.getElementById('kr-summary').textContent = MOCK_DATA.korea.summary;
-                document.getElementById('kr-sentiment-label').textContent = MOCK_DATA.korea.sentimentLabel;
-                document.getElementById('kr-sentiment-bar').style.width = MOCK_DATA.korea.sentimentValue + '%';
-
-                // Germany
-                document.getElementById('de-sources').textContent = MOCK_DATA.germany.sources;
-                document.getElementById('de-headline').textContent = MOCK_DATA.germany.headline;
-                document.getElementById('de-frame').textContent = MOCK_DATA.germany.frame;
-                document.getElementById('de-summary').textContent = MOCK_DATA.germany.summary;
-                document.getElementById('de-sentiment-label').textContent = MOCK_DATA.germany.sentimentLabel;
-                document.getElementById('de-sentiment-bar').style.width = MOCK_DATA.germany.sentimentValue + '%';
-
-                // US
-                document.getElementById('us-sources').textContent = MOCK_DATA.us.sources;
-                document.getElementById('us-headline').textContent = MOCK_DATA.us.headline;
-                document.getElementById('us-frame').textContent = MOCK_DATA.us.frame;
-                document.getElementById('us-summary').textContent = MOCK_DATA.us.summary;
-                document.getElementById('us-sentiment-label').textContent = MOCK_DATA.us.sentimentLabel;
-                document.getElementById('us-sentiment-bar').style.width = MOCK_DATA.us.sentimentValue + '%';
-
-                // 4. Show Results
+                // Hide loading, show results
                 loadingSection.classList.remove('flex');
                 loadingSection.classList.add('hidden');
                 resultsSection.classList.remove('hidden');
-
             }, 1500);
+        }
+
+        function resetSearch() {
+            resultsSection.classList.add('hidden');
+            heroSection.classList.remove('hidden');
+            searchInput.value = '';
+            searchInput.focus();
         }
 
         // Event Listeners
@@ -249,6 +292,7 @@
         searchInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') performSearch();
         });
+        newSearchBtn.addEventListener('click', resetSearch);
     </script>
 </body>
 </html>

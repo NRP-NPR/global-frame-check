@@ -1,0 +1,45 @@
+I am finalizing the "Global Frame Check" web app using HTML, Tailwind CSS, and Vanilla JS.
+I want to upgrade the result view to look like **Google's NotebookLM**—providing deep insights for individual articles under each country.
+
+**Project Goal:**
+Compare media frames in Korea 🇰🇷, Germany 🇩🇪, and the US 🇺🇸.
+For each country, display 2 representative articles with detailed AI-generated analysis.
+
+**UI Layout & Design (NotebookLM Style):**
+1. **Clean & Intellectual:** Use a lot of white space, subtle borders, and a clean sans-serif font (Inter).
+2. **Result Columns (3 Columns):**
+   - Top of Column: Country Flag & Overall National Summary (as before).
+   - **Body of Column (New Feature):** A list of "Article Analysis Cards" stacked vertically.
+
+**Article Analysis Card Features:**
+Inside each country's column, display 2 specific articles. Each article card must show:
+1. **Header:** Media Name (e.g., NYT) + Date.
+2. **Title:** The headline of the article.
+3. **Analysis Tags (Visual Badges):**
+   - **Political Stance:** A badge showing "Liberal", "Conservative", or "Centrist" (Color-coded: Blue for Liberal, Red for Conservative, Gray for Center).
+   - **Topic Stance:** A badge showing "Pro-Regulation", "Anti-Regulation", or "Neutral".
+4. **Insight Section:**
+   - **Key Frame:** A one-sentence summary of the article's main argument.
+   - **Keywords:** 3 clickable pill-shaped tags (e.g., #Ethics, #Innovation).
+
+**Mock Data Scenario (Keyword: "AI Regulation"):**
+Use this specific structure for the Mock Data:
+
+- **Korea 🇰🇷:**
+  - Article 1: **Chosun Ilbo** (Conservative) | Stance: Anti-Regulation | "Startups are dying due to red tape."
+  - Article 2: **Hankyoreh** (Liberal) | Stance: Pro-Regulation | "AI Ethics guidelines are urgent to prevent deepfakes."
+
+- **Germany 🇩🇪:**
+  - Article 1: **FAZ** (Conservative) | Stance: Neutral/Pro | "Innovation must respect EU laws."
+  - Article 2: **Der Spiegel** (Liberal) | Stance: Pro-Regulation | "Citizens' data privacy is non-negotiable."
+
+- **USA 🇺🇸:**
+  - Article 1: **WSJ** (Conservative) | Stance: Anti-Regulation | "EU's new law is a warning sign for US Tech."
+  - Article 2: **NYT** (Liberal) | Stance: Mixed | "Balancing safety and growth is the ultimate challenge."
+
+**Technical Requirements:**
+- Single `index.html`.
+- Fully responsive.
+- **Visuals:** Make the "Political Stance" and "Topic Stance" look like professional data tags (small, rounded, colored background).
+
+Generate the full code.
