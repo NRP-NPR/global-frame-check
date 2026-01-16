@@ -1,0 +1,36 @@
+I want to expand the Mock Data to cover 3 major topics: **"AI Regulation"**, **"Low Birth Rate"**, and **"Climate Change"**.
+Update the JavaScript logic in `index.html` to handle these scenarios without errors.
+
+**Requirements:**
+1. **Database Structure:** Create a dictionary object called `topicDatabase` containing data for 3 keys: `ai`, `birth`, `climate`.
+2. **Smart Search Logic:**
+   - If user input contains "AI", "인공지능" -> Show **AI Data**.
+   - If user input contains "출산", "인구", "Birth" -> Show **Low Birth Rate Data**.
+   - If user input contains "기후", "환경", "Climate" -> Show **Climate Change Data**.
+   - **Default Fallback:** If input doesn't match anything, show an alert: "현재 데모 버전에서는 [AI, 저출산, 기후] 주제만 분석 가능합니다." (This prevents errors).
+
+**New Mock Data Content (Korean):**
+
+**Topic 1: 저출산 (Low Birth Rate)**
+* **Korea 🇰🇷:**
+  - Chosun (Con): "국가 소멸 비상... 현금성 지원만으로는 한계" (Frame: Crisis/Inefficiency)
+  - Hankyoreh (Lib): "아이 낳을 수 없는 사회 구조가 문제... 노동 시간 줄여야" (Frame: Social Structure)
+* **Germany 🇩🇪:**
+  - FAZ (Con): "숙련 이민자 유치만이 살 길... 노동 시장 개방 확대" (Frame: Immigration Solution)
+  - Der Spiegel (Lib): "여성의 경력 단절 없는 돌봄 시스템이 출산율 반등의 열쇠" (Frame: Gender Equality)
+* **US 🇺🇸:**
+  - WSJ (Con): "한국의 인구 절벽, 글로벌 경제의 시한폭탄 되나" (Frame: Economic Risk)
+  - NYT (Lib): "동아시아의 저출산은 과도한 경쟁 사회의 경고음" (Frame: Societal Warning)
+
+**Topic 2: 기후 위기 (Climate Change)**
+* **Korea 🇰🇷:**
+  - MK (Con): "탄소세 도입 시 수출 타격 불가피... 속도 조절 필요" (Frame: Industry Protection)
+  - Kyunghyang (Lib): "기후 악당 오명 벗어야... 재생에너지 전환 시급" (Frame: Global Responsibility)
+* **Germany 🇩🇪:**
+  - ZDF (Neutral): "기후 보호법 위헌 판결 이후, 더 강력한 감축 목표 설정" (Frame: Legal/Moral Obligation)
+  - Bild (Tabloid): "난방비 폭탄 걱정에 시민들 분노... 친환경의 대가인가?" (Frame: Cost of Living)
+* **US 🇺🇸:**
+  - Fox News (Con): "급진적 기후 정책이 미국 일자리를 위협한다" (Frame: Jobs vs. Environment)
+  - CNN (Lib): "이상 기후의 습격, 이제는 선택이 아니라 생존의 문제" (Frame: Survival/Urgency)
+
+**Update the `handleSearch` function and the `mockData` object to implement this.**

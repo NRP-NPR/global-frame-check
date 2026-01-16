@@ -36,7 +36,7 @@
         </p>
         
         <div class="w-full max-w-2xl relative mb-4">
-            <input type="text" id="searchInput" placeholder="관심 키워드를 입력하세요 (예: AI 규제, 기후 위기, 저출산)" 
+            <input type="text" id="searchInput" placeholder="관심 키워드를 입력하세요 (예: AI 규제, 저출산, 기후 위기)" 
                 class="w-full pl-6 pr-14 py-4 rounded-full shadow-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent text-lg transition-all"
                 data-testid="input-search" />
             <button id="searchBtn" class="absolute right-3 top-3 bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-full transition-colors" data-testid="button-search">
@@ -70,159 +70,126 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <!-- 대한민국 컬럼 -->
             <div class="space-y-4" data-testid="column-korea">
-                <!-- 국가 헤더 -->
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
                     <div class="flex items-center gap-3 mb-3">
                         <span class="text-3xl">🇰🇷</span>
                         <div>
                             <h3 class="font-bold text-slate-900 text-lg">대한민국</h3>
-                            <p class="text-xs text-gray-400 uppercase tracking-wider">조선일보, 한겨레, 매일경제</p>
+                            <p id="kr-sources" class="text-xs text-gray-400 uppercase tracking-wider"></p>
                         </div>
                     </div>
-                    <p class="text-sm text-slate-600 leading-relaxed">경제지와 진보 매체 간 AI 규제에 대한 첨예한 논조 대립이 관찰됨.</p>
+                    <p id="kr-summary" class="text-sm text-slate-600 leading-relaxed"></p>
                 </div>
-
-                <!-- 기사 1 -->
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow" data-testid="card-korea-article-1">
                     <div class="flex items-center justify-between mb-3">
-                        <span class="text-sm font-bold text-slate-800">조선일보</span>
-                        <span class="text-xs text-gray-400">2024.01.15</span>
+                        <span id="kr-a1-media" class="text-sm font-bold text-slate-800"></span>
+                        <span id="kr-a1-date" class="text-xs text-gray-400"></span>
                     </div>
                     <div class="flex flex-wrap gap-2 mb-3">
-                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-red-100 text-red-700">보수</span>
-                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-orange-100 text-orange-700">규제 반대</span>
+                        <span id="kr-a1-stance" class="px-2.5 py-1 rounded-full text-xs font-medium"></span>
+                        <span id="kr-a1-topic" class="px-2.5 py-1 rounded-full text-xs font-medium"></span>
                     </div>
-                    <p class="text-sm text-slate-700 font-medium mb-3 leading-snug">"규제가 스타트업의 발목을 잡는다... 골든타임 놓칠 위기"</p>
+                    <p id="kr-a1-headline" class="text-sm text-slate-700 font-medium mb-3 leading-snug"></p>
                     <div class="border-t border-gray-100 pt-3">
-                        <div class="flex flex-wrap gap-1.5">
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#국가경쟁력</span>
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#산업성장</span>
-                        </div>
+                        <div id="kr-a1-tags" class="flex flex-wrap gap-1.5"></div>
                     </div>
                 </div>
-
-                <!-- 기사 2 -->
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow" data-testid="card-korea-article-2">
                     <div class="flex items-center justify-between mb-3">
-                        <span class="text-sm font-bold text-slate-800">한겨레</span>
-                        <span class="text-xs text-gray-400">2024.01.14</span>
+                        <span id="kr-a2-media" class="text-sm font-bold text-slate-800"></span>
+                        <span id="kr-a2-date" class="text-xs text-gray-400"></span>
                     </div>
                     <div class="flex flex-wrap gap-2 mb-3">
-                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700">진보</span>
-                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">규제 찬성</span>
+                        <span id="kr-a2-stance" class="px-2.5 py-1 rounded-full text-xs font-medium"></span>
+                        <span id="kr-a2-topic" class="px-2.5 py-1 rounded-full text-xs font-medium"></span>
                     </div>
-                    <p class="text-sm text-slate-700 font-medium mb-3 leading-snug">"AI 딥페이크 공포, 강력한 윤리 가이드라인 시급해"</p>
+                    <p id="kr-a2-headline" class="text-sm text-slate-700 font-medium mb-3 leading-snug"></p>
                     <div class="border-t border-gray-100 pt-3">
-                        <div class="flex flex-wrap gap-1.5">
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#인권보호</span>
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#사회안전</span>
-                        </div>
+                        <div id="kr-a2-tags" class="flex flex-wrap gap-1.5"></div>
                     </div>
                 </div>
             </div>
 
             <!-- 독일 컬럼 -->
             <div class="space-y-4" data-testid="column-germany">
-                <!-- 국가 헤더 -->
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
                     <div class="flex items-center gap-3 mb-3">
                         <span class="text-3xl">🇩🇪</span>
                         <div>
                             <h3 class="font-bold text-slate-900 text-lg">독일</h3>
-                            <p class="text-xs text-gray-400 uppercase tracking-wider">FAZ, Der Spiegel, ZDF</p>
+                            <p id="de-sources" class="text-xs text-gray-400 uppercase tracking-wider"></p>
                         </div>
                     </div>
-                    <p class="text-sm text-slate-600 leading-relaxed">EU AI Act 중심으로 혁신과 시민권 보호 간 균형점을 모색하는 보도 경향.</p>
+                    <p id="de-summary" class="text-sm text-slate-600 leading-relaxed"></p>
                 </div>
-
-                <!-- 기사 1 -->
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow" data-testid="card-germany-article-1">
                     <div class="flex items-center justify-between mb-3">
-                        <span class="text-sm font-bold text-slate-800">FAZ (프랑크푸르터)</span>
-                        <span class="text-xs text-gray-400">2024.01.16</span>
+                        <span id="de-a1-media" class="text-sm font-bold text-slate-800"></span>
+                        <span id="de-a1-date" class="text-xs text-gray-400"></span>
                     </div>
                     <div class="flex flex-wrap gap-2 mb-3">
-                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-red-100 text-red-700">보수</span>
-                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700">신중론</span>
+                        <span id="de-a1-stance" class="px-2.5 py-1 rounded-full text-xs font-medium"></span>
+                        <span id="de-a1-topic" class="px-2.5 py-1 rounded-full text-xs font-medium"></span>
                     </div>
-                    <p class="text-sm text-slate-700 font-medium mb-3 leading-snug">"EU AI 법안, 혁신과 규제 사이의 위험한 줄타기"</p>
+                    <p id="de-a1-headline" class="text-sm text-slate-700 font-medium mb-3 leading-snug"></p>
                     <div class="border-t border-gray-100 pt-3">
-                        <div class="flex flex-wrap gap-1.5">
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#기술주권</span>
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#유럽표준</span>
-                        </div>
+                        <div id="de-a1-tags" class="flex flex-wrap gap-1.5"></div>
                     </div>
                 </div>
-
-                <!-- 기사 2 -->
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow" data-testid="card-germany-article-2">
                     <div class="flex items-center justify-between mb-3">
-                        <span class="text-sm font-bold text-slate-800">Der Spiegel (슈피겔)</span>
-                        <span class="text-xs text-gray-400">2024.01.15</span>
+                        <span id="de-a2-media" class="text-sm font-bold text-slate-800"></span>
+                        <span id="de-a2-date" class="text-xs text-gray-400"></span>
                     </div>
                     <div class="flex flex-wrap gap-2 mb-3">
-                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700">진보</span>
-                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">시민권리</span>
+                        <span id="de-a2-stance" class="px-2.5 py-1 rounded-full text-xs font-medium"></span>
+                        <span id="de-a2-topic" class="px-2.5 py-1 rounded-full text-xs font-medium"></span>
                     </div>
-                    <p class="text-sm text-slate-700 font-medium mb-3 leading-snug">"개인정보는 타협할 수 없다: 빅테크 감시 강화해야"</p>
+                    <p id="de-a2-headline" class="text-sm text-slate-700 font-medium mb-3 leading-snug"></p>
                     <div class="border-t border-gray-100 pt-3">
-                        <div class="flex flex-wrap gap-1.5">
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#데이터프라이버시</span>
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#기본권</span>
-                        </div>
+                        <div id="de-a2-tags" class="flex flex-wrap gap-1.5"></div>
                     </div>
                 </div>
             </div>
 
             <!-- 미국 컬럼 -->
             <div class="space-y-4" data-testid="column-usa">
-                <!-- 국가 헤더 -->
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
                     <div class="flex items-center gap-3 mb-3">
                         <span class="text-3xl">🇺🇸</span>
                         <div>
                             <h3 class="font-bold text-slate-900 text-lg">미국</h3>
-                            <p class="text-xs text-gray-400 uppercase tracking-wider">NYT, WSJ, Fox News</p>
+                            <p id="us-sources" class="text-xs text-gray-400 uppercase tracking-wider"></p>
                         </div>
                     </div>
-                    <p class="text-sm text-slate-600 leading-relaxed">매체 성향에 따라 빅테크 옹호 vs. 시민사회 보호 프레임이 극명하게 대립.</p>
+                    <p id="us-summary" class="text-sm text-slate-600 leading-relaxed"></p>
                 </div>
-
-                <!-- 기사 1 -->
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow" data-testid="card-usa-article-1">
                     <div class="flex items-center justify-between mb-3">
-                        <span class="text-sm font-bold text-slate-800">WSJ (월스트리트저널)</span>
-                        <span class="text-xs text-gray-400">2024.01.16</span>
+                        <span id="us-a1-media" class="text-sm font-bold text-slate-800"></span>
+                        <span id="us-a1-date" class="text-xs text-gray-400"></span>
                     </div>
                     <div class="flex flex-wrap gap-2 mb-3">
-                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-red-100 text-red-700">보수</span>
-                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-orange-100 text-orange-700">시장자유</span>
+                        <span id="us-a1-stance" class="px-2.5 py-1 rounded-full text-xs font-medium"></span>
+                        <span id="us-a1-topic" class="px-2.5 py-1 rounded-full text-xs font-medium"></span>
                     </div>
-                    <p class="text-sm text-slate-700 font-medium mb-3 leading-snug">"유럽의 규제는 혁신의 무덤... 미국은 달라야 한다"</p>
+                    <p id="us-a1-headline" class="text-sm text-slate-700 font-medium mb-3 leading-snug"></p>
                     <div class="border-t border-gray-100 pt-3">
-                        <div class="flex flex-wrap gap-1.5">
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#시장경제</span>
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#빅테크옹호</span>
-                        </div>
+                        <div id="us-a1-tags" class="flex flex-wrap gap-1.5"></div>
                     </div>
                 </div>
-
-                <!-- 기사 2 -->
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow" data-testid="card-usa-article-2">
                     <div class="flex items-center justify-between mb-3">
-                        <span class="text-sm font-bold text-slate-800">NYT (뉴욕타임스)</span>
-                        <span class="text-xs text-gray-400">2024.01.15</span>
+                        <span id="us-a2-media" class="text-sm font-bold text-slate-800"></span>
+                        <span id="us-a2-date" class="text-xs text-gray-400"></span>
                     </div>
                     <div class="flex flex-wrap gap-2 mb-3">
-                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700">진보</span>
-                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-700">양면성</span>
+                        <span id="us-a2-stance" class="px-2.5 py-1 rounded-full text-xs font-medium"></span>
+                        <span id="us-a2-topic" class="px-2.5 py-1 rounded-full text-xs font-medium"></span>
                     </div>
-                    <p class="text-sm text-slate-700 font-medium mb-3 leading-snug">"안전 없는 혁신은 재앙... 실리콘밸리의 딜레마"</p>
+                    <p id="us-a2-headline" class="text-sm text-slate-700 font-medium mb-3 leading-snug"></p>
                     <div class="border-t border-gray-100 pt-3">
-                        <div class="flex flex-wrap gap-1.5">
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#알고리즘편향</span>
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">#공공이익</span>
-                        </div>
+                        <div id="us-a2-tags" class="flex flex-wrap gap-1.5"></div>
                     </div>
                 </div>
             </div>
@@ -237,6 +204,217 @@
     </footer>
 
     <script>
+        // 주제별 데이터베이스
+        const topicDatabase = {
+            ai: {
+                title: "AI 규제",
+                korea: {
+                    sources: "조선일보, 한겨레, 매일경제",
+                    summary: "경제지와 진보 매체 간 AI 규제에 대한 첨예한 논조 대립이 관찰됨.",
+                    articles: [
+                        {
+                            media: "조선일보",
+                            date: "2024.01.15",
+                            stance: { text: "보수", class: "bg-red-100 text-red-700" },
+                            topic: { text: "규제 반대", class: "bg-orange-100 text-orange-700" },
+                            headline: "\"규제가 스타트업의 발목을 잡는다... 골든타임 놓칠 위기\"",
+                            tags: ["#국가경쟁력", "#산업성장"]
+                        },
+                        {
+                            media: "한겨레",
+                            date: "2024.01.14",
+                            stance: { text: "진보", class: "bg-blue-100 text-blue-700" },
+                            topic: { text: "규제 찬성", class: "bg-green-100 text-green-700" },
+                            headline: "\"AI 딥페이크 공포, 강력한 윤리 가이드라인 시급해\"",
+                            tags: ["#인권보호", "#사회안전"]
+                        }
+                    ]
+                },
+                germany: {
+                    sources: "FAZ, Der Spiegel, ZDF",
+                    summary: "EU AI Act 중심으로 혁신과 시민권 보호 간 균형점을 모색하는 보도 경향.",
+                    articles: [
+                        {
+                            media: "FAZ (프랑크푸르터)",
+                            date: "2024.01.16",
+                            stance: { text: "보수", class: "bg-red-100 text-red-700" },
+                            topic: { text: "신중론", class: "bg-gray-100 text-gray-700" },
+                            headline: "\"EU AI 법안, 혁신과 규제 사이의 위험한 줄타기\"",
+                            tags: ["#기술주권", "#유럽표준"]
+                        },
+                        {
+                            media: "Der Spiegel (슈피겔)",
+                            date: "2024.01.15",
+                            stance: { text: "진보", class: "bg-blue-100 text-blue-700" },
+                            topic: { text: "시민권리", class: "bg-green-100 text-green-700" },
+                            headline: "\"개인정보는 타협할 수 없다: 빅테크 감시 강화해야\"",
+                            tags: ["#데이터프라이버시", "#기본권"]
+                        }
+                    ]
+                },
+                us: {
+                    sources: "NYT, WSJ, Fox News",
+                    summary: "매체 성향에 따라 빅테크 옹호 vs. 시민사회 보호 프레임이 극명하게 대립.",
+                    articles: [
+                        {
+                            media: "WSJ (월스트리트저널)",
+                            date: "2024.01.16",
+                            stance: { text: "보수", class: "bg-red-100 text-red-700" },
+                            topic: { text: "시장자유", class: "bg-orange-100 text-orange-700" },
+                            headline: "\"유럽의 규제는 혁신의 무덤... 미국은 달라야 한다\"",
+                            tags: ["#시장경제", "#빅테크옹호"]
+                        },
+                        {
+                            media: "NYT (뉴욕타임스)",
+                            date: "2024.01.15",
+                            stance: { text: "진보", class: "bg-blue-100 text-blue-700" },
+                            topic: { text: "양면성", class: "bg-amber-100 text-amber-700" },
+                            headline: "\"안전 없는 혁신은 재앙... 실리콘밸리의 딜레마\"",
+                            tags: ["#알고리즘편향", "#공공이익"]
+                        }
+                    ]
+                }
+            },
+            birth: {
+                title: "저출산",
+                korea: {
+                    sources: "조선일보, 한겨레, KBS",
+                    summary: "저출산 원인과 해법을 놓고 보수와 진보 간 근본적인 시각차가 존재함.",
+                    articles: [
+                        {
+                            media: "조선일보",
+                            date: "2024.01.18",
+                            stance: { text: "보수", class: "bg-red-100 text-red-700" },
+                            topic: { text: "위기론", class: "bg-orange-100 text-orange-700" },
+                            headline: "\"국가 소멸 비상... 현금성 지원만으로는 한계\"",
+                            tags: ["#국가위기", "#정책한계"]
+                        },
+                        {
+                            media: "한겨레",
+                            date: "2024.01.17",
+                            stance: { text: "진보", class: "bg-blue-100 text-blue-700" },
+                            topic: { text: "구조개혁", class: "bg-green-100 text-green-700" },
+                            headline: "\"아이 낳을 수 없는 사회 구조가 문제... 노동 시간 줄여야\"",
+                            tags: ["#사회구조", "#워라밸"]
+                        }
+                    ]
+                },
+                germany: {
+                    sources: "FAZ, Der Spiegel, ZDF",
+                    summary: "이민 정책과 양성평등 시스템을 통한 해법 모색에 초점을 맞춘 보도.",
+                    articles: [
+                        {
+                            media: "FAZ (프랑크푸르터)",
+                            date: "2024.01.19",
+                            stance: { text: "보수", class: "bg-red-100 text-red-700" },
+                            topic: { text: "이민해법", class: "bg-gray-100 text-gray-700" },
+                            headline: "\"숙련 이민자 유치만이 살 길... 노동 시장 개방 확대\"",
+                            tags: ["#이민정책", "#노동시장"]
+                        },
+                        {
+                            media: "Der Spiegel (슈피겔)",
+                            date: "2024.01.18",
+                            stance: { text: "진보", class: "bg-blue-100 text-blue-700" },
+                            topic: { text: "양성평등", class: "bg-green-100 text-green-700" },
+                            headline: "\"여성의 경력 단절 없는 돌봄 시스템이 출산율 반등의 열쇠\"",
+                            tags: ["#젠더평등", "#돌봄시스템"]
+                        }
+                    ]
+                },
+                us: {
+                    sources: "NYT, WSJ, CNN",
+                    summary: "한국의 저출산을 글로벌 경제 리스크와 사회적 경고의 관점에서 조명.",
+                    articles: [
+                        {
+                            media: "WSJ (월스트리트저널)",
+                            date: "2024.01.20",
+                            stance: { text: "보수", class: "bg-red-100 text-red-700" },
+                            topic: { text: "경제위험", class: "bg-orange-100 text-orange-700" },
+                            headline: "\"한국의 인구 절벽, 글로벌 경제의 시한폭탄 되나\"",
+                            tags: ["#경제리스크", "#인구절벽"]
+                        },
+                        {
+                            media: "NYT (뉴욕타임스)",
+                            date: "2024.01.19",
+                            stance: { text: "진보", class: "bg-blue-100 text-blue-700" },
+                            topic: { text: "사회경고", class: "bg-amber-100 text-amber-700" },
+                            headline: "\"동아시아의 저출산은 과도한 경쟁 사회의 경고음\"",
+                            tags: ["#경쟁사회", "#사회구조"]
+                        }
+                    ]
+                }
+            },
+            climate: {
+                title: "기후 위기",
+                korea: {
+                    sources: "매일경제, 경향신문, MBC",
+                    summary: "산업 보호와 환경 책임 사이에서 언론별 프레이밍이 뚜렷하게 갈림.",
+                    articles: [
+                        {
+                            media: "매일경제",
+                            date: "2024.01.22",
+                            stance: { text: "보수", class: "bg-red-100 text-red-700" },
+                            topic: { text: "산업보호", class: "bg-orange-100 text-orange-700" },
+                            headline: "\"탄소세 도입 시 수출 타격 불가피... 속도 조절 필요\"",
+                            tags: ["#산업경쟁력", "#탄소세"]
+                        },
+                        {
+                            media: "경향신문",
+                            date: "2024.01.21",
+                            stance: { text: "진보", class: "bg-blue-100 text-blue-700" },
+                            topic: { text: "환경책임", class: "bg-green-100 text-green-700" },
+                            headline: "\"기후 악당 오명 벗어야... 재생에너지 전환 시급\"",
+                            tags: ["#기후책임", "#재생에너지"]
+                        }
+                    ]
+                },
+                germany: {
+                    sources: "ZDF, Bild, Der Spiegel",
+                    summary: "법적 의무와 시민 생활비 부담 사이의 긴장감이 보도에 반영됨.",
+                    articles: [
+                        {
+                            media: "ZDF",
+                            date: "2024.01.23",
+                            stance: { text: "중도", class: "bg-gray-100 text-gray-700" },
+                            topic: { text: "법적의무", class: "bg-green-100 text-green-700" },
+                            headline: "\"기후 보호법 위헌 판결 이후, 더 강력한 감축 목표 설정\"",
+                            tags: ["#기후법", "#탄소감축"]
+                        },
+                        {
+                            media: "Bild (빌트)",
+                            date: "2024.01.22",
+                            stance: { text: "타블로이드", class: "bg-yellow-100 text-yellow-700" },
+                            topic: { text: "생활비", class: "bg-orange-100 text-orange-700" },
+                            headline: "\"난방비 폭탄 걱정에 시민들 분노... 친환경의 대가인가?\"",
+                            tags: ["#생활비", "#에너지비용"]
+                        }
+                    ]
+                },
+                us: {
+                    sources: "Fox News, CNN, NYT",
+                    summary: "일자리 vs. 환경, 생존의 문제로 양극화된 프레이밍이 두드러짐.",
+                    articles: [
+                        {
+                            media: "Fox News",
+                            date: "2024.01.24",
+                            stance: { text: "보수", class: "bg-red-100 text-red-700" },
+                            topic: { text: "일자리우선", class: "bg-orange-100 text-orange-700" },
+                            headline: "\"급진적 기후 정책이 미국 일자리를 위협한다\"",
+                            tags: ["#일자리", "#반환경규제"]
+                        },
+                        {
+                            media: "CNN",
+                            date: "2024.01.23",
+                            stance: { text: "진보", class: "bg-blue-100 text-blue-700" },
+                            topic: { text: "생존문제", class: "bg-green-100 text-green-700" },
+                            headline: "\"이상 기후의 습격, 이제는 선택이 아니라 생존의 문제\"",
+                            tags: ["#기후위기", "#생존"]
+                        }
+                    ]
+                }
+            }
+        };
+
         // DOM 요소
         const searchInput = document.getElementById('searchInput');
         const searchBtn = document.getElementById('searchBtn');
@@ -246,9 +424,116 @@
         const heroSection = document.getElementById('heroSection');
         const queryTermSpan = document.getElementById('queryTerm');
 
+        // 키워드로 주제 찾기
+        function detectTopic(query) {
+            const lowerQuery = query.toLowerCase();
+            
+            if (lowerQuery.includes('ai') || lowerQuery.includes('인공지능') || lowerQuery.includes('규제')) {
+                return 'ai';
+            }
+            if (lowerQuery.includes('출산') || lowerQuery.includes('인구') || lowerQuery.includes('birth') || lowerQuery.includes('저출산')) {
+                return 'birth';
+            }
+            if (lowerQuery.includes('기후') || lowerQuery.includes('환경') || lowerQuery.includes('climate') || lowerQuery.includes('탄소')) {
+                return 'climate';
+            }
+            return null;
+        }
+
+        // 태그 HTML 생성
+        function createTagsHTML(tags) {
+            return tags.map(tag => 
+                `<span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded-full">${tag}</span>`
+            ).join('');
+        }
+
+        // 결과 렌더링
+        function renderResults(topicKey) {
+            const data = topicDatabase[topicKey];
+            
+            // 한국
+            document.getElementById('kr-sources').textContent = data.korea.sources;
+            document.getElementById('kr-summary').textContent = data.korea.summary;
+            
+            const krA1 = data.korea.articles[0];
+            document.getElementById('kr-a1-media').textContent = krA1.media;
+            document.getElementById('kr-a1-date').textContent = krA1.date;
+            document.getElementById('kr-a1-stance').textContent = krA1.stance.text;
+            document.getElementById('kr-a1-stance').className = `px-2.5 py-1 rounded-full text-xs font-medium ${krA1.stance.class}`;
+            document.getElementById('kr-a1-topic').textContent = krA1.topic.text;
+            document.getElementById('kr-a1-topic').className = `px-2.5 py-1 rounded-full text-xs font-medium ${krA1.topic.class}`;
+            document.getElementById('kr-a1-headline').textContent = krA1.headline;
+            document.getElementById('kr-a1-tags').innerHTML = createTagsHTML(krA1.tags);
+            
+            const krA2 = data.korea.articles[1];
+            document.getElementById('kr-a2-media').textContent = krA2.media;
+            document.getElementById('kr-a2-date').textContent = krA2.date;
+            document.getElementById('kr-a2-stance').textContent = krA2.stance.text;
+            document.getElementById('kr-a2-stance').className = `px-2.5 py-1 rounded-full text-xs font-medium ${krA2.stance.class}`;
+            document.getElementById('kr-a2-topic').textContent = krA2.topic.text;
+            document.getElementById('kr-a2-topic').className = `px-2.5 py-1 rounded-full text-xs font-medium ${krA2.topic.class}`;
+            document.getElementById('kr-a2-headline').textContent = krA2.headline;
+            document.getElementById('kr-a2-tags').innerHTML = createTagsHTML(krA2.tags);
+
+            // 독일
+            document.getElementById('de-sources').textContent = data.germany.sources;
+            document.getElementById('de-summary').textContent = data.germany.summary;
+            
+            const deA1 = data.germany.articles[0];
+            document.getElementById('de-a1-media').textContent = deA1.media;
+            document.getElementById('de-a1-date').textContent = deA1.date;
+            document.getElementById('de-a1-stance').textContent = deA1.stance.text;
+            document.getElementById('de-a1-stance').className = `px-2.5 py-1 rounded-full text-xs font-medium ${deA1.stance.class}`;
+            document.getElementById('de-a1-topic').textContent = deA1.topic.text;
+            document.getElementById('de-a1-topic').className = `px-2.5 py-1 rounded-full text-xs font-medium ${deA1.topic.class}`;
+            document.getElementById('de-a1-headline').textContent = deA1.headline;
+            document.getElementById('de-a1-tags').innerHTML = createTagsHTML(deA1.tags);
+            
+            const deA2 = data.germany.articles[1];
+            document.getElementById('de-a2-media').textContent = deA2.media;
+            document.getElementById('de-a2-date').textContent = deA2.date;
+            document.getElementById('de-a2-stance').textContent = deA2.stance.text;
+            document.getElementById('de-a2-stance').className = `px-2.5 py-1 rounded-full text-xs font-medium ${deA2.stance.class}`;
+            document.getElementById('de-a2-topic').textContent = deA2.topic.text;
+            document.getElementById('de-a2-topic').className = `px-2.5 py-1 rounded-full text-xs font-medium ${deA2.topic.class}`;
+            document.getElementById('de-a2-headline').textContent = deA2.headline;
+            document.getElementById('de-a2-tags').innerHTML = createTagsHTML(deA2.tags);
+
+            // 미국
+            document.getElementById('us-sources').textContent = data.us.sources;
+            document.getElementById('us-summary').textContent = data.us.summary;
+            
+            const usA1 = data.us.articles[0];
+            document.getElementById('us-a1-media').textContent = usA1.media;
+            document.getElementById('us-a1-date').textContent = usA1.date;
+            document.getElementById('us-a1-stance').textContent = usA1.stance.text;
+            document.getElementById('us-a1-stance').className = `px-2.5 py-1 rounded-full text-xs font-medium ${usA1.stance.class}`;
+            document.getElementById('us-a1-topic').textContent = usA1.topic.text;
+            document.getElementById('us-a1-topic').className = `px-2.5 py-1 rounded-full text-xs font-medium ${usA1.topic.class}`;
+            document.getElementById('us-a1-headline').textContent = usA1.headline;
+            document.getElementById('us-a1-tags').innerHTML = createTagsHTML(usA1.tags);
+            
+            const usA2 = data.us.articles[1];
+            document.getElementById('us-a2-media').textContent = usA2.media;
+            document.getElementById('us-a2-date').textContent = usA2.date;
+            document.getElementById('us-a2-stance').textContent = usA2.stance.text;
+            document.getElementById('us-a2-stance').className = `px-2.5 py-1 rounded-full text-xs font-medium ${usA2.stance.class}`;
+            document.getElementById('us-a2-topic').textContent = usA2.topic.text;
+            document.getElementById('us-a2-topic').className = `px-2.5 py-1 rounded-full text-xs font-medium ${usA2.topic.class}`;
+            document.getElementById('us-a2-headline').textContent = usA2.headline;
+            document.getElementById('us-a2-tags').innerHTML = createTagsHTML(usA2.tags);
+        }
+
         function performSearch() {
             const query = searchInput.value.trim();
             if (!query) return;
+
+            const topicKey = detectTopic(query);
+            
+            if (!topicKey) {
+                alert('현재 데모 버전에서는 [AI 규제, 저출산, 기후 위기] 주제만 분석 가능합니다.');
+                return;
+            }
 
             // 히어로 숨기고 로딩 표시
             heroSection.classList.add('hidden');
@@ -258,7 +543,8 @@
 
             // 딜레이 시뮬레이션
             setTimeout(() => {
-                queryTermSpan.textContent = query;
+                queryTermSpan.textContent = topicDatabase[topicKey].title;
+                renderResults(topicKey);
 
                 // 로딩 숨기고 결과 표시
                 loadingSection.classList.remove('flex');
