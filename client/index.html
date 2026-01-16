@@ -67,32 +67,29 @@
             50% { opacity: 1; transform: scale(1.2); }
         }
 
-        /* Country Toggle Buttons */
+        /* Country Toggle Buttons - Compact & Premium */
         .country-btn {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.03);
             backdrop-filter: blur(10px);
-            border: 2px solid rgba(255, 255, 255, 0.1);
+            border: 1.5px solid rgba(255, 255, 255, 0.08);
             transition: all 0.3s ease;
-            opacity: 0.5;
-            filter: grayscale(80%);
+            opacity: 0.4;
+            filter: grayscale(90%);
         }
 
         .country-btn:hover {
-            opacity: 0.7;
-            filter: grayscale(50%);
+            opacity: 0.6;
+            filter: grayscale(60%);
+            background: rgba(255, 255, 255, 0.08);
         }
 
         .country-btn.active {
             opacity: 1;
             filter: grayscale(0%);
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.35);
         }
-
-        .country-btn.active.kr { border-color: #3b82f6; box-shadow: 0 0 20px rgba(59, 130, 246, 0.4); }
-        .country-btn.active.de { border-color: #fbbf24; box-shadow: 0 0 20px rgba(251, 191, 36, 0.4); }
-        .country-btn.active.us { border-color: #ef4444; box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); }
-        .country-btn.active.cn { border-color: #ef4444; box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); }
-        .country-btn.active.ru { border-color: #3b82f6; box-shadow: 0 0 20px rgba(59, 130, 246, 0.4); }
 
     </style>
 </head>
@@ -147,26 +144,26 @@
             </p>
 
             <!-- 국가 선택 버튼 -->
-            <div class="flex justify-center gap-3 flex-wrap mb-8" id="countrySelector">
-                <button onclick="toggleCountry('kr')" class="country-btn active kr px-4 py-2.5 rounded-xl flex items-center gap-2" data-testid="button-country-kr">
-                    <span class="text-xl">🇰🇷</span>
-                    <span class="font-medium text-sm">한국</span>
+            <div class="flex justify-center gap-2 flex-wrap mb-8" id="countrySelector">
+                <button onclick="toggleCountry('kr')" class="country-btn active kr px-3 py-1.5 rounded-lg flex items-center gap-1.5" data-testid="button-country-kr">
+                    <span class="text-base">🇰🇷</span>
+                    <span class="font-medium text-xs">KR</span>
                 </button>
-                <button onclick="toggleCountry('de')" class="country-btn active de px-4 py-2.5 rounded-xl flex items-center gap-2" data-testid="button-country-de">
-                    <span class="text-xl">🇩🇪</span>
-                    <span class="font-medium text-sm">독일</span>
+                <button onclick="toggleCountry('de')" class="country-btn active de px-3 py-1.5 rounded-lg flex items-center gap-1.5" data-testid="button-country-de">
+                    <span class="text-base">🇩🇪</span>
+                    <span class="font-medium text-xs">DE</span>
                 </button>
-                <button onclick="toggleCountry('us')" class="country-btn active us px-4 py-2.5 rounded-xl flex items-center gap-2" data-testid="button-country-us">
-                    <span class="text-xl">🇺🇸</span>
-                    <span class="font-medium text-sm">미국</span>
+                <button onclick="toggleCountry('us')" class="country-btn active us px-3 py-1.5 rounded-lg flex items-center gap-1.5" data-testid="button-country-us">
+                    <span class="text-base">🇺🇸</span>
+                    <span class="font-medium text-xs">US</span>
                 </button>
-                <button onclick="toggleCountry('cn')" class="country-btn cn px-4 py-2.5 rounded-xl flex items-center gap-2" data-testid="button-country-cn">
-                    <span class="text-xl">🇨🇳</span>
-                    <span class="font-medium text-sm">중국</span>
+                <button onclick="toggleCountry('cn')" class="country-btn cn px-3 py-1.5 rounded-lg flex items-center gap-1.5" data-testid="button-country-cn">
+                    <span class="text-base">🇨🇳</span>
+                    <span class="font-medium text-xs">CN</span>
                 </button>
-                <button onclick="toggleCountry('ru')" class="country-btn ru px-4 py-2.5 rounded-xl flex items-center gap-2" data-testid="button-country-ru">
-                    <span class="text-xl">🇷🇺</span>
-                    <span class="font-medium text-sm">러시아</span>
+                <button onclick="toggleCountry('ru')" class="country-btn ru px-3 py-1.5 rounded-lg flex items-center gap-1.5" data-testid="button-country-ru">
+                    <span class="text-base">🇷🇺</span>
+                    <span class="font-medium text-xs">RU</span>
                 </button>
             </div>
             
