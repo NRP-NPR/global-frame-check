@@ -1,0 +1,61 @@
+I am building the final version of "Global Frame Check" for a university project competition.
+The audience is Korean students, so **ALL TEXT must be in Korean**.
+The goal is to help students intuitively understand how media framing works.
+
+**Tech Stack:**
+- Single `index.html` file.
+- **Tailwind CSS**: Modern, clean, "NotebookLM-style" design.
+- **Vanilla JS**: For logic and mock data rendering.
+
+**Core Requirements:**
+1.  **Language:** The entire UI (Headlines, Buttons, Labels, Badges, Placeholders) must be in **Korean**.
+2.  **Concept:** A dashboard that compares Korea 🇰🇷, Germany 🇩🇪, and the US 🇺🇸 news frames.
+3.  **Visual Style:** Use a "Card & Badge" design like Google NotebookLM to show detailed analysis clearly.
+
+**UI Structure:**
+
+1.  **Hero Section (Persuasion Layer):**
+    * Main Title: "Global Frame Check" (Keep English for branding)
+    * Sub Title: "세상을 읽는 3가지 시선: 뉴스 프레이밍 분석기"
+    * Description: "한국, 독일, 미국 언론은 같은 사건을 어떻게 다르게 보도할까요? AI가 분석한 국가별/성향별 보도 차이를 한눈에 확인하세요."
+
+2.  **Search Section:**
+    * Large Search Bar with shadow.
+    * Placeholder: "관심 키워드를 입력하세요 (예: AI 규제, 기후 위기, 저출산)"
+    * **"Why use this?" Tip:** Below the search bar, add a small text: "💡 팁: 리포트 작성 전, 한쪽 입장에만 치우치지 않았는지 확인해보세요!" (This appeals to students).
+
+3.  **Results Section (NotebookLM Style):**
+    * Display 3 Columns (Korea, Germany, US).
+    * **Header of Column:** Flag + Country Name (in Korean, e.g., "대한민국", "독일", "미국").
+    * **Article Cards:** Inside each column, list 2 specific articles using the Mock Data below.
+
+4.  **Article Card Design Details:**
+    * **Media Name:** Bold (e.g., 조선일보, NYT).
+    * **Badges (Crucial):**
+        * **Political Stance:** Use clear Korean labels with colors.
+            * "보수" (Conservative) -> Red bg
+            * "진보" (Liberal) -> Blue bg
+            * "중도" (Center) -> Gray bg
+        * **Topic Stance:**
+            * "규제 반대" (Anti) -> Orange text
+            * "규제 찬성" (Pro) -> Green text
+            * "중립" (Neutral) -> Gray text
+    * **Summary:** A 2-line summary in Korean.
+    * **Keywords:** #Competitiveness #Ethics etc. (Translated to Korean hashtags).
+
+**Mock Data Scenario (Keyword: "AI 규제"):**
+*User inputs "AI 규제" -> Show this data:*
+
+* **대한민국 🇰🇷:**
+    * Article 1: **조선일보** | [보수] [규제 반대] | "규제가 스타트업의 발목을 잡는다... 골든타임 놓칠 위기" | #국가경쟁력 #산업성장
+    * Article 2: **한겨레** | [진보] [규제 찬성] | "AI 딥페이크 공포, 강력한 윤리 가이드라인 시급해" | #인권보호 #사회안전
+
+* **독일 🇩🇪:**
+    * Article 1: **FAZ (프랑크푸르터)** | [보수] [신중론] | "EU AI 법안, 혁신과 규제 사이의 위험한 줄타기" | #기술주권 #유럽표준
+    * Article 2: **Der Spiegel (슈피겔)** | [진보] [시민권리] | "개인정보는 타협할 수 없다: 빅테크 감시 강화해야" | #데이터프라이버시 #기본권
+
+* **미국 🇺🇸:**
+    * Article 1: **WSJ (월스트리트저널)** | [보수] [시장자유] | "유럽의 규제는 혁신의 무덤... 미국은 달라야 한다" | #시장경제 #빅테크옹호
+    * Article 2: **NYT (뉴욕타임스)** | [진보] [양면성] | "안전 없는 혁신은 재앙... 실리콘밸리의 딜레마" | #알고리즘편향 #공공이익
+
+**Generate the complete, single `index.html` file code.**
